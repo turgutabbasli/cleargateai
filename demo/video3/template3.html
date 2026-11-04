@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClearGateAI — 3-minute product video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+__BASECSS__
+  /* ---- 3-minute additions ---- */
+  .kicker { font-size: 15px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #93C5FD; }
+  .bigtitle { font-size: 64px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
+  .desk { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 40%, #0f1b35 0%, #060911 70%); }
+  .sheet { position: absolute; width: 420px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .sheet img { width: 100%; display: block; }
+  .tick { position: absolute; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 900; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .prob { position: absolute; top: 720px; width: 540px; padding: 28px 30px; }
+  .prob .ico { width: 52px; height: 52px; border-radius: 14px; background: rgba(239,68,68,.12); display: grid; place-items: center; font-size: 26px; }
+  .prob h3 { font-size: 24px; font-weight: 800; margin-top: 16px; }
+  .prob p { font-size: 18px; color: var(--t3); margin-top: 8px; line-height: 1.45; }
+  .hero { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+  .hero h1 { font-size: 92px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
+  .dercard { position: absolute; top: 640px; width: 520px; padding: 30px 32px; }
+  .dercard .em { font-size: 40px; }
+  .dercard h3 { font-size: 34px; font-weight: 900; margin-top: 10px; letter-spacing: -0.02em; }
+  .dercard p { font-size: 19px; color: var(--t3); margin-top: 8px; line-height: 1.45; }
+  .hl { box-shadow: 0 0 0 3px #60A5FA, 0 0 40px rgba(59,130,246,.45) !important; }
+  .modal { position: absolute; left: 860px; top: 150px; width: 868px; padding: 0; overflow: hidden; }
+  .modal .mh { padding: 22px 28px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 800; }
+  .modal pre { margin: 22px 28px; padding: 22px; height: 440px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); font: 500 19px/1.55 'JetBrains Mono', monospace; color: var(--t2); white-space: pre-wrap; }
+  .modal .mf { padding: 0 28px 26px; display: flex; justify-content: flex-end; gap: 12px; }
+  .log { margin-top: 18px; }
+  .log div { display: flex; gap: 16px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,.03); margin-top: 8px; font-size: 18px; }
+  .log span.t { font: 600 14px 'JetBrains Mono', monospace; color: var(--t4); padding-top: 3px; white-space: nowrap; }
+  .tst { width: 100%; border-collapse: collapse; font-size: 19px; }
+  .tst th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--t4); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .tst td { padding: 7px 14px; border-bottom: 1px solid rgba(28,37,56,.7); color: var(--t2); white-space: nowrap; }
+  .risk .gauge { width: 220px; height: 220px; margin-top: 8px; } .risk .gauge svg { width: 220px; height: 220px; } .risk .gauge .val b { font-size: 80px; }
+  .risk .rule { padding: 8px 14px; margin-top: 6px; }
+  .tst td small { color: var(--t4); font-size: 13px; display: block; }
+  .okc { color: var(--ok); font-weight: 900; font-size: 22px; }
+  .sumc { position: absolute; top: 200px; width: 405px; height: 150px; padding: 26px 28px; }
+  .sumc b { font-size: 54px; font-weight: 900; letter-spacing: -0.03em; }
+  .sumc div { font-size: 16px; color: var(--t4); margin-top: 4px; }
+  .pdfchip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ============ S1 — HOOK ============ -->
+<section class="scene" id="s1" data-in="0" data-out="p2+0.3" data-dur="0.01" data-anim="fade">
+  <div id="port">
+    <div class="sky-glow"></div>
+    <div class="crane" style="left:300px;height:420px"></div>
+    <div class="crane" style="left:760px;height:470px"></div>
+    <div class="crane" style="left:1500px;height:440px"></div>
+    <div class="ground"></div>
+    <div id="stack"></div>
+    <div id="trucks"></div>
+    <div class="gate"><div class="post"></div><div class="bar"></div><div class="lamp" id="lamp"></div></div>
+  </div>
+  <div class="abs" style="left:0;right:0;top:540px;height:420px;background:linear-gradient(rgba(6,9,17,0),rgba(6,9,17,.88) 30%,rgba(6,9,17,.88) 75%,rgba(6,9,17,0))"></div>
+  <div class="docchip" style="left:520px;top:300px;border-color:rgba(239,68,68,.6);box-shadow:0 0 60px rgba(239,68,68,.3)" data-in="c_pl" data-anim="pop">
+    <div class="label" style="font-size:12px;color:#FCA5A5">Packing List</div>
+    <div style="font-size:34px;font-weight:800;margin-top:4px;color:#FCA5A5">950 units</div>
+  </div>
+  <div class="docchip" style="left:200px;top:230px" data-in="c_inv" data-anim="pop">
+    <div class="label" style="font-size:12px">Commercial Invoice</div>
+    <div style="font-size:34px;font-weight:800;margin-top:4px">1,000 units</div>
+  </div>
+  <div class="card cost" data-in="c_fees" data-anim="left">
+    <div class="label">Container on customs hold</div>
+    <div class="big mono" id="costN">$0</div>
+    <div style="font-size:19px;color:var(--t3);margin-top:4px">storage &amp; demurrage · <span id="costD">day 1</span></div>
+    <div class="tag dash" style="margin-top:16px;font-size:13px">Illustrative example</div>
+  </div>
+  <div class="hook-text" style="top:620px;font-size:120px">
+    <span data-in="p1+0.05" data-anim="up">ONE</span> <span data-in="p1+0.25" data-anim="up">WRONG</span> <span data-in="p1+0.45" data-anim="up" style="color:var(--bad)">NUMBER.</span>
+  </div>
+  <div class="hook-text" style="top:770px;font-size:72px;color:var(--t2)" data-in="c_waits" data-anim="up">THE SHIPMENT <span style="color:var(--bad)">WAITS.</span></div>
+</section>
+
+<!-- ============ S2 — MANUAL CHECKING ============ -->
+<section class="scene" id="s2" data-in="p2" data-out="p3+0.3" data-anim="scene">
+  <div class="desk"></div>
+  <div class="abs" style="left:0;right:0;top:70px;text-align:center" data-in="p2+0.1" data-anim="up">
+    <div class="kicker">Today</div>
+    <div class="bigtitle" style="margin-top:10px">Checked by hand, <span style="color:var(--bad)">line by line.</span></div>
+  </div>
+  <div class="sheet" style="left:330px;top:250px;transform:rotate(-6deg)" data-in="c_ci" data-anim="up"><img data-img="invoice" alt="" style="height:420px;object-fit:cover;object-position:top"/></div>
+  <div class="sheet" style="left:750px;top:226px" data-in="c_pl2" data-anim="up"><img data-img="packing" alt="" style="height:420px;object-fit:cover;object-position:top"/></div>
+  <div class="sheet" style="left:1170px;top:250px;transform:rotate(6deg)" data-in="c_coo" data-anim="up"><img data-img="origin" alt="" style="height:420px;object-fit:cover;object-position:top"/></div>
+  <div class="tick" style="left:700px;top:240px;background:var(--bad)" data-in="c_miss" data-anim="pop">?</div>
+  <div class="card prob" style="left:150px" data-in="c_slow" data-anim="up"><div class="ico">⏱</div><h3>Slow and error-prone</h3><p>Three documents, dozens of fields, compared by eye.</p></div>
+  <div class="card prob" style="left:690px" data-in="c_miss" data-anim="up"><div class="ico">⚓</div><h3>Small mistakes hold cargo</h3><p>Importers pay storage and demurrage while it waits.</p></div>
+  <div class="card prob" style="left:1230px" data-in="c_under" data-anim="up"><div class="ico">⚖</div><h3>Mismatches hide under-declaration</h3><p>Quantities or values that differ between documents.</p></div>
+</section>
+
+<!-- ============ S3 — INTRO ============ -->
+<section class="scene" id="s3" data-in="p3" data-out="p4+0.3" data-anim="scene">
+  <div class="desk"></div>
+  <div class="hero">
+    <div style="display:flex;justify-content:center" data-in="p3+0.05" data-anim="pop"><div class="logo" style="font-size:58px"><div class="mark" style="width:86px;height:86px;border-radius:22px">__SHIELD_START__</div>ClearGate<b>AI</b></div></div>
+    <h1 style="margin-top:42px" data-in="c_checks" data-anim="up">Catch customs paperwork mistakes<br/><span class="grad">before cargo arrives.</span></h1>
+  </div>
+  <div class="card dercard" style="left:150px" data-in="c_detect" data-anim="up"><div class="em">🔍</div><h3>Detect</h3><p>AI reads every document. Code cross-checks every field.</p></div>
+  <div class="card dercard" style="left:700px" data-in="c_explain" data-anim="up"><div class="em">🧠</div><h3>Explain</h3><p>Plain-language reasons why each mismatch matters.</p></div>
+  <div class="card dercard" style="left:1250px" data-in="c_recommend" data-anim="up"><div class="em">⚡</div><h3>Recommend</h3><p>A suggested next step. The officer decides.</p></div>
+</section>
+
+<!-- ============ S4 — UPLOAD ============ -->
+<section class="scene" id="s4" data-in="p4" data-out="c_run+1.2" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span class="act">New Check</span><span>History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page">
+    <div style="position:absolute;top:48px">
+      <div class="h1">New check</div>
+      <div class="sub">Upload the three documents for one shipment. ClearGateAI reads each one with an AI vision model and cross-checks the fields.</div>
+    </div>
+    <div class="card" style="position:absolute;top:196px;left:0;right:0;padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div><div class="label" style="margin-bottom:8px">Shipment reference</div><div class="field mono" id="refField" style="min-height:56px"><span data-type="__REF__" data-type-in="c_ref" data-type-end="c_ref+0.8"></span></div></div>
+      <div><div class="label" style="margin-bottom:8px">Importer name</div><div class="field" style="min-height:56px"><span data-type="__IMPORTER__" data-type-in="c_ref+0.9" data-type-end="c_ref+1.9"></span></div></div>
+    </div>
+    __UPLOADBOXES__
+    <div class="card runbar" style="bottom:28px">
+      <div style="font-size:19px;color:var(--t3)" id="readyTxt">0/3 documents uploaded.</div>
+      <div class="btn btn-primary" id="runBtn" style="font-size:20px;padding:16px 34px;opacity:.4">▶ Run check</div>
+    </div>
+    <div class="tag blue" style="position:absolute;right:0;top:56px;font-size:16px" data-in="c_image" data-anim="pop">PDF / photo → page images (1600 px) → Meta vision model</div>
+  </div>
+</section>
+
+<!-- ============ S5 — PROCESSING + READING ============ -->
+<section class="scene" id="s5" data-in="c_run+0.9" data-out="p6+0.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span class="act">New Check</span><span>History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page" data-in="c_run+0.9" data-out="c_api+2.6" data-anim="pop">
+    <div class="card proc">
+      <div class="label" style="color:var(--ai)">Processing __REF__</div>
+      <div style="font-size:34px;font-weight:800;margin:6px 0 14px">Checking your documents</div>
+      __STEPS__
+      <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:17px;color:var(--t4)"><span>Total (real run, Meta Model API)</span><span class="mono" id="procTotal">0.0 s</span></div>
+    </div>
+    <div class="tag" style="position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:880px">Real timings shown · playback sped up</div>
+  </div>
+  <div class="page" data-in="c_api+2.5" data-anim="fade">
+    <div style="position:absolute;top:44px;display:flex;align-items:center;gap:18px">
+      <div class="h1" style="font-size:42px">AI document reading</div>
+      <div class="tag blue">✦ Extracted by Meta Model API · __MODEL__</div>
+    </div>
+    <div style="position:absolute;top:120px;font-size:19px;color:var(--t3)">Each page image is read by the model and returned as structured JSON.</div>
+    __DOCCOLS__
+  </div>
+</section>
+
+<!-- ============ S6 — CROSS-CHECK ============ -->
+<section class="scene" id="s6" data-in="p6" data-out="p7+0.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span class="act">New Check</span><span>History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page">
+    <div style="position:absolute;top:44px;display:flex;align-items:center;gap:18px">
+      <div class="h1" style="font-size:42px">Cross-check</div>
+      <div class="tag" data-in="c_code" data-anim="pop">Rules engine · plain, auditable code — not AI</div>
+    </div>
+    <div class="card cmp">
+      <table>
+        <thead><tr><th style="width:24%">Field</th><th>Commercial Invoice</th><th>Packing List</th><th>Certificate of Origin</th><th style="width:12%">Status</th></tr></thead>
+        <tbody>__ROWS__</tbody>
+      </table>
+    </div>
+    <div class="alert" data-in="c_fifty" data-anim="pop">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <b>2 CRITICAL INCONSISTENCIES DETECTED</b>
+      <span class="pill" style="color:#FCA5A5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)">Quantity −50 units</span>
+      <span class="pill" style="color:#FCA5A5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)" data-in="c_gap" data-anim="pop">Value +$2,500</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7–S8 — RESULTS: RISK + COPILOT ============ -->
+<section class="scene" id="s7" data-in="p7" data-out="p9+0.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span>New Check</span><span class="act">History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page" style="top:0">
+    <div class="card topbar" data-in="p7+0.1" data-anim="up">
+      <div>
+        <div class="label">Shipment</div>
+        <div class="mono" style="font-size:34px;font-weight:700;margin-top:2px">__REF__</div>
+        <div style="font-size:18px;color:var(--t3)">__IMPORTER__</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;font-size:19px;color:var(--t3)">
+        <span>⏱ __TOTAL__ (real run)</span>
+        <span class="pill amber" data-in="c_amber" data-anim="pop"><i></i>AMBER · Needs fix</span>
+        <span class="pill grey">Pending</span>
+      </div>
+    </div>
+    <div class="card risk" id="riskCard" data-in="p7+0.3" data-anim="up">
+      <div style="font-size:24px;font-weight:800">Risk score</div>
+      <div class="gauge">
+        <svg width="260" height="260" viewBox="0 0 180 180"><circle cx="90" cy="90" r="72" fill="none" stroke="#1C2538" stroke-width="14"/><circle id="gArc" cx="90" cy="90" r="72" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg>
+        <div class="val"><div><b id="gNum">0</b><div style="color:var(--t4);font-size:18px">/ 100</div></div></div>
+      </div>
+      <div style="margin-top:20px">__RULES__</div>
+      <div class="tag blue" style="margin-top:14px" data-in="c_blackbox" data-anim="pop">No black box — every point comes from a visible rule</div>
+    </div>
+    <div class="card cop" data-in="p7+0.5" data-anim="up">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:24px;font-weight:800">AI copilot <span style="color:var(--t3);font-weight:600;font-size:20px">— Detect → Explain → Recommend</span></div>
+        <div class="tag blue">✦ __MODEL__</div>
+      </div>
+      <div class="col3">
+        <div class="der" data-live="p8" data-live-end="c_qgap">
+          <h4>🔍 DETECT</h4>
+          __DETECT__
+        </div>
+        <div class="der" data-live="c_qgap" data-live-end="c_reco">
+          <h4>🧠 EXPLAIN</h4>
+          <p><span data-type="__EXPLAIN__" data-type-in="c_qgap" data-type-end="c_reco-0.3"></span></p>
+        </div>
+        <div class="der" data-live="c_reco" data-live-end="p9">
+          <h4>⚡ RECOMMEND</h4>
+          <div class="rec" data-in="c_reco+0.8" data-anim="pop">__RECOMMEND__</div>
+          <p data-in="c_reco+1.4" data-anim="up" style="font-size:17px;color:var(--t3)">AI only recommends.<br/>The customs officer decides.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card decide" data-in="p7+0.7" data-anim="up">
+      <span style="font-size:19px;font-weight:700;margin-right:10px">Officer decision</span>
+      <div class="btn btn-ok" style="font-size:17px;padding:12px 20px">✓ Approve</div>
+      <div class="btn btn-warn" style="font-size:17px;padding:12px 20px">➤ Send fix request to importer</div>
+      <div class="btn btn-bad" style="font-size:17px;padding:12px 20px">⛨ Hold for inspection</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S9 — OFFICER DECIDES ============ -->
+<section class="scene" id="s9" data-in="p9" data-out="p10+0.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span>New Check</span><span class="act">History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page">
+    <div style="position:absolute;top:44px" data-in="p9+0.1" data-anim="up">
+      <div class="kicker">Human in the loop</div>
+      <div class="h1" style="font-size:52px;margin-top:6px">The officer decides.</div>
+    </div>
+    <div class="card" style="position:absolute;left:0;top:190px;width:820px;padding:30px" data-in="p9+0.3" data-anim="up">
+      <div style="font-size:22px;font-weight:800">Officer decision</div>
+      <div style="font-size:17px;color:var(--t3);margin-top:6px">The AI recommends <b style="color:#fff">__RECOMMEND__</b>. You make the decision.</div>
+      <div style="display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px">
+        <div class="btn btn-ok" id="bApprove" style="justify-content:flex-start">✓ Approve</div>
+        <div class="btn btn-bad" id="bHold" style="justify-content:flex-start">⛨ Hold for inspection — asks for a short reason</div>
+        <div class="btn btn-warn" id="bFix" style="justify-content:flex-start">➤ Send fix request to importer</div>
+      </div>
+      <div style="font-size:18px;font-weight:700;margin-top:26px" data-in="c_logged" data-anim="fade">🕘 Activity log</div>
+      <div class="log">
+        <div data-in="c_logged+0.2" data-anim="left"><span class="t">01:51</span><b>Check completed</b><span style="color:var(--t3)">Risk 55/100 · AI recommends "__RECOMMEND__"</span></div>
+        <div data-in="c_logged+0.6" data-anim="left"><span class="t">01:52</span><b>Fix request sent to importer</b><span style="color:var(--t3)">Correction Required Before Clearance</span></div>
+      </div>
+    </div>
+    <div class="card modal" data-in="c_fixreq+0.4" data-anim="pop">
+      <div class="mh">Fix request to importer <span class="tag blue" style="font-size:13px">✦ Drafted by __MODEL__</span></div>
+      <pre><span data-type="__FIXMSG__" data-type-in="c_drafts" data-type-end="c_logged-0.2"></span></pre>
+      <div class="mf"><div class="btn" style="border:1px solid var(--line);font-size:16px;padding:11px 18px">⧉ Copy</div><div class="btn btn-warn" style="font-size:16px;padding:11px 18px">➤ Mark as sent</div></div>
+    </div>
+    <div class="pdfchip" style="left:0;top:820px" data-in="c_pdf" data-anim="up">📄 Download report (PDF)<span style="font-size:15px;color:var(--t4);font-weight:500">risk · comparison · AI copilot · decision log · document pages</span></div>
+    <div class="pdfchip" style="left:900px;top:820px" data-in="c_pdf+0.25" data-anim="up">{ } Download JSON<span style="font-size:15px;color:var(--t4);font-weight:500">raw extraction + comparison</span></div>
+  </div>
+</section>
+
+<!-- ============ S10 — TEST RESULTS ============ -->
+<section class="scene" id="s10" data-in="p10" data-out="p11+0.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span>New Check</span><span>History</span><span class="act">Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page">
+    <div style="position:absolute;top:44px" data-in="p10+0.1" data-anim="up">
+      <div class="h1" style="font-size:46px">Test results</div>
+      <div class="sub" style="margin-top:6px">12 synthetic shipments with known, deliberately planted errors · latest live run · __MODEL__</div>
+    </div>
+    <div class="card sumc" style="left:0" data-in="c_tenten" data-anim="up"><b class="grad">__FOUND__</b><div>Planted errors found</div></div>
+    <div class="card sumc" style="left:441px" data-in="c_zero" data-anim="up"><b style="color:var(--ok)">__FALSE__</b><div>False alarms</div></div>
+    <div class="card sumc" style="left:882px" data-in="c_zero+0.3" data-anim="up"><b style="color:#93C5FD">__CLEAN__</b><div>Clean shipments passed</div></div>
+    <div class="card sumc" style="left:1323px" data-in="c_twentythree" data-anim="up"><b>__AVG__</b><div>Avg time per shipment</div></div>
+    <div class="card" style="position:absolute;left:0;right:0;top:380px;padding:6px 18px" data-in="c_twelve" data-anim="up">
+      <table class="tst">
+        <thead><tr><th>Shipment</th><th>Planted error</th><th>Detected?</th><th>False alarms</th><th style="text-align:right">Risk</th><th style="text-align:right">Time</th></tr></thead>
+        <tbody>__TESTROWS__</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S11 — VISION ============ -->
+<section class="scene" id="s11" data-in="p11" data-out="p12+0.3" data-anim="scene" style="background:radial-gradient(90% 70% at 50% 30%, #0b1630 0%, #060911 65%)">
+  <div class="abs" style="inset:0" data-in="p11" data-out="c_targets+0.2" data-anim="fade">
+    <div class="abs" style="left:0;right:0;top:56px;text-align:center">
+      <div style="font-size:54px;font-weight:900;letter-spacing:-0.03em">An AI layer for the systems you already use</div>
+      <div class="tag dash" style="margin-top:18px;font-size:16px">Planned integration architecture — not yet connected to any government system</div>
+    </div>
+    <div class="abs label" style="left:0;right:0;top:222px;text-align:center" data-in="c_layer-0.6" data-anim="fade">Existing trade systems</div>
+    __SYSTEMS__
+    <div class="flow" style="left:520px;top:374px;height:156px" data-in="c_layer" data-anim="fade"></div>
+    <div class="flow" style="left:958px;top:374px;height:156px" data-in="c_layer" data-anim="fade"></div>
+    <div class="flow" style="left:1396px;top:374px;height:156px" data-in="c_layer" data-anim="fade"></div>
+    <div class="layer" data-in="c_layer+0.3" data-anim="pop">
+      <div class="logo" style="font-size:44px"><div class="mark" style="width:70px;height:70px;border-radius:18px">__SHIELD_BIG__</div>ClearGate<b>AI</b></div>
+      <div style="font-size:24px;color:var(--t2);font-weight:600;border-left:1px solid rgba(148,163,184,.3);padding-left:26px">AI intelligence layer<br/><span style="color:#93C5FD">Detect · Explain · Recommend</span></div>
+    </div>
+    <div class="flow" style="left:958px;top:680px;height:160px" data-in="c_layer+1.0" data-anim="fade"></div>
+    <div class="outcome" data-in="c_layer+1.3" data-anim="up">Faster, smarter document verification</div>
+  </div>
+  <div class="abs" style="inset:0" data-in="c_targets" data-anim="fade">
+    <div class="abs" style="left:0;right:0;top:150px;text-align:center"><span class="tag dash" style="font-size:17px">Projected targets — not yet independently measured</span></div>
+    <div class="card stat" style="left:150px" data-in="c_eighty" data-anim="up">
+      <div class="n grad"><span id="st80">0</span>%</div>
+      <div class="d">LESS MANUAL VERIFICATION</div>
+      <div style="font-size:19px;color:var(--t3);margin-top:12px">Target reduction in manual document-checking workload</div>
+    </div>
+    <div class="card stat" style="left:990px" data-in="c_thirty" data-anim="up">
+      <div class="n grad"><span id="st30">0</span>%</div>
+      <div class="d">FEWER CLEARANCE DELAYS</div>
+      <div style="font-size:19px;color:var(--t3);margin-top:12px">Target reduction in border clearance delays</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S12 — FINAL ============ -->
+<section class="scene" id="s12" data-in="p12" data-anim="fade" data-dur="0.5">
+  <div class="final">
+    <div class="mk" data-in="p12+0.1" data-anim="logo">__SHIELD_XL__</div>
+    <div class="word" data-in="p12+0.4" data-anim="up">ClearGate<b>AI</b></div>
+    <div style="font-size:42px;font-weight:700;color:var(--t2);margin-top:6px"><span data-in="c_fd" data-anim="up">Detect.</span> <span data-in="c_fe" data-anim="up">Explain.</span> <span class="grad" data-in="c_fr" data-anim="up">Recommend.</span></div>
+    <div style="margin-top:56px;font-size:24px;color:var(--t3);font-weight:600" data-in="c_baku" data-anim="up">Built by the Baku Engineering University Team · <span style="color:#fff">Meta Hackathon</span></div>
+    <div style="margin-top:12px;font-size:18px;color:var(--t4)" data-in="c_baku+0.4" data-anim="up">Adam Hasanov · Tariyel Jabrailov · Turgut Abbasli · Ravan Guliyev · Advisor: Artoghrul Qayibov</div>
+    <div class="tag blue" style="margin-top:26px;font-size:16px" data-in="c_baku+0.8" data-anim="up">✦ Powered by Meta Model API · __MODEL__ · cleargateai.vercel.app</div>
+  </div>
+</section>
+
+<svg id="vcursor" viewBox="0 0 24 24" style="opacity:0"><path d="M4 2l15 8.5-6.6 1.6L9.6 19z" fill="#fff" stroke="#0b1020" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="ripple" id="ripple"></div>
+
+<div id="start">
+  <div class="logo" style="font-size:64px"><div class="mark" style="width:96px;height:96px;border-radius:26px">__SHIELD_START__</div>ClearGate<b>AI</b></div>
+  <div style="font-size:28px;color:var(--t3);margin-top:22px;font-weight:600">3-minute product video · preview</div>
+  <button class="go" id="goBtn">▶ PLAY</button>
+</div>
+</div></div>
+
+<script>
+const D = /*__DATA__*/null;
+const DUR = D.duration;
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const k = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+document.querySelectorAll('img[data-img]').forEach((i) => { i.src = D.images[i.dataset.img]; });
+
+// "c_name+1.2" / "p3-0.5" / "12.4" → seconds, from cue times measured on the voiceover
+const R = (v) => {
+  if (v == null) return null;
+  const m = /^([a-z][a-z0-9_]*)([+-][\d.]+)?$/i.exec(String(v).trim());
+  if (!m) return +v;
+  if (!(m[1] in D.cues)) { console.warn('missing cue', m[1]); return 1e9; }
+  return D.cues[m[1]] + (m[2] ? +m[2] : 0);
+};
+const C = (name, off = 0) => D.cues[name] + off;
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+(function buildPort() {
+  let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const cols = ['#7f1d1d', '#1e3a5f', '#334155', '#7c2d12', '#14532d', '#1e40af', '#475569', '#92400e'];
+  let html = '';
+  for (let row = 0; row < 5; row++) {
+    let x = 40 + row * 22;
+    while (x < 1180) {
+      const w = rnd() > .5 ? 210 : 110;
+      if (rnd() > .1) html += `<div class="ctr" style="left:${x}px;bottom:${380 + row * 48}px;width:${w}px;background-color:${cols[Math.floor(rnd() * cols.length)]};opacity:${.55 + row * .07}"></div>`;
+      x += w + 6;
+    }
+  }
+  $('stack').innerHTML = html;
+  let t = '';
+  [[120, '#1e3a5f'], [440, '#7f1d1d'], [760, '#334155'], [1000, '#1e40af']].forEach(([x, c]) => {
+    t += `<div class="truck" style="left:${x - 40}px"><div class="box" style="background-color:${c}"></div><div class="cab"></div><div class="w" style="left:20px"></div><div class="w" style="left:150px"></div><div class="w" style="left:226px"></div></div>`;
+  });
+  $('trucks').innerHTML = t;
+})();
+
+const animEls = [...document.querySelectorAll('[data-in]')].map((el) => ({
+  el, a: R(el.dataset.in), out: el.dataset.out ? R(el.dataset.out) : null,
+  dur: el.dataset.dur ? +el.dataset.dur : (el.dataset.anim === 'scene' ? 0.45 : 0.45), anim: el.dataset.anim || 'fade',
+}));
+const typeEls = [...document.querySelectorAll('[data-type]')].map((el) => ({ el, full: el.dataset.type, a: R(el.dataset.typeIn), b: R(el.dataset.typeEnd) }));
+const liveEls = [...document.querySelectorAll('[data-live]')].map((el) => ({ el, a: R(el.dataset.live), b: R(el.dataset.liveEnd) }));
+const onEls = [...document.querySelectorAll('[data-on]')].map((el) => ({ el, a: R(el.dataset.on) }));
+const hlEls = [...document.querySelectorAll('[data-hl]')].map((el) => { const [a, b] = el.dataset.hl.split(','); return { el, a: R(a), b: R(b) }; });
+
+function applyAnim(o, t) {
+  const pin = eo(k(t, o.a, o.a + o.dur));
+  const pout = o.out == null ? 1 : 1 - k(t, o.out - 0.35, o.out);
+  const op = Math.min(pin, pout);
+  const s = o.el.style;
+  s.opacity = op;
+  s.visibility = op <= 0.001 ? 'hidden' : 'visible';
+  const q = 1 - pin;
+  switch (o.anim) {
+    case 'up': s.transform = `translateY(${q * 40}px)`; break;
+    case 'pop': s.transform = `scale(${0.88 + 0.12 * pin})`; break;
+    case 'left': s.transform = `translateX(${q * 60}px)`; break;
+    case 'scene': s.transform = `scale(${1.025 - 0.025 * pin})`; break;
+    case 'logo': s.transform = `scale(${0.4 + 0.6 * eo(pin)}) rotate(${q * -25}deg)`; break;
+    default: s.transform = '';
+  }
+}
+
+// Sheets in S2 keep their own rotation
+document.querySelectorAll('.sheet').forEach((el) => { el.dataset.rot = (el.getAttribute('style').match(/rotate\(([-\d.]+)deg\)/) || [0, 0])[1]; });
+
+const STEP_FRAC = [0, .2, .38, .56, .6, 1];
+
+function render(t) {
+  for (const o of animEls) applyAnim(o, t);
+  document.querySelectorAll('.sheet').forEach((el) => { el.style.transform += ` rotate(${el.dataset.rot}deg)`; });
+  for (const o of onEls) o.el.classList.toggle('on', t >= o.a);
+  for (const o of liveEls) o.el.classList.toggle('live', t >= o.a && t < o.b);
+  for (const o of hlEls) o.el.classList.toggle('hl', t >= o.a && t < o.b);
+  for (const o of typeEls) {
+    const n = Math.round(o.full.length * k(t, o.a, o.b));
+    const txt = o.full.slice(0, n);
+    const caret = t >= o.a && t < o.b + 0.5 ? '<span class="caret"></span>' : '';
+    const html = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;') + caret;
+    if (o.el._h !== html) { o.el.innerHTML = html; o.el._h = html; }
+  }
+
+  // S1
+  $('port').style.transform = `scale(${1 + 0.12 * eio(k(t, 0, C('p2')))}) translateY(${-14 * k(t, 0, C('p2'))}px)`;
+  $('lamp').style.opacity = (Math.floor(t * 2.6) % 2) ? .35 : 1;
+  const cp = eo(k(t, C('c_fees'), C('p2') - 0.2));
+  $('costN').textContent = '$' + (Math.round(7200 * cp / 10) * 10).toLocaleString('en-US');
+  $('costD').textContent = 'day ' + (1 + Math.floor(5 * cp));
+
+  // S4 uploads + run click
+  const ups = D.uploadTimes.filter((x) => t >= x + 0.3).length;
+  $('readyTxt').textContent = ups === 3 ? 'All 3 documents ready.' : `${ups}/3 documents uploaded.`;
+  $('runBtn').style.opacity = ups === 3 ? 1 : .4;
+  const run = C('c_run');
+  $('runBtn').style.transform = t > run - 0.05 && t < run + 0.2 ? 'scale(.96)' : '';
+  const vc = $('vcursor');
+  const cur = [[run - 1.6, 1450, 640], [run - 0.15, 1700, 990], [run + 0.5, 1700, 990]];
+  if (t >= cur[0][0] && t <= cur[2][0]) {
+    const p = eio(k(t, cur[0][0], cur[1][0]));
+    vc.style.opacity = Math.min(k(t, cur[0][0], cur[0][0] + 0.2), 1 - k(t, cur[2][0] - 0.2, cur[2][0]));
+    vc.style.transform = `translate(${lerp(cur[0][1], cur[1][1], p)}px, ${lerp(cur[0][2], cur[1][2], p)}px)`;
+  } else vc.style.opacity = 0;
+  const rp = k(t, run, run + 0.4); const r = $('ripple');
+  r.style.left = '1712px'; r.style.top = '1003px';
+  r.style.opacity = rp > 0 && rp < 1 ? 1 - rp : 0; r.style.width = r.style.height = (20 + rp * 90) + 'px';
+
+  // S5 steps: compress the real run into [run+1.2, c_api+2.3]
+  const s0 = C('c_run', 1.3), s1 = C('c_api', 2.3);
+  let tot = 0;
+  for (let i = 0; i < 5; i++) {
+    const a = lerp(s0, s1, STEP_FRAC[i]); const b = lerp(s0, s1, STEP_FRAC[i + 1]);
+    const el = $('st' + i); const real = D.steps[i].ms / 1000;
+    const st = t >= b ? 'done' : t >= a ? 'run' : '';
+    if (el.className !== 'step ' + st) el.className = 'step ' + st;
+    const shown = st === 'done' ? real : st === 'run' ? real * k(t, a, b) : null;
+    if (shown != null) tot += shown;
+    el.querySelector('.tm').textContent = shown == null ? '' : shown.toFixed(1) + ' s';
+  }
+  $('procTotal').textContent = tot.toFixed(1) + ' s';
+  [0, 1, 2].forEach((i) => {
+    const a = C('c_api', 2.7 + i * 0.35); const p = k(t, a, a + 1.4);
+    const s = $('scan' + i).style; s.top = lerp(-120, 390, p) + 'px'; s.opacity = p > 0 && p < 1 ? 1 : 0;
+  });
+
+  // S7 gauge
+  const g = eo(k(t, C('c_55'), C('c_55', 1.2))) * D.risk.score;
+  $('gNum').textContent = Math.round(g);
+  $('gArc').setAttribute('stroke-dashoffset', 452.4 * (1 - g / 100));
+
+  // S9 button highlights
+  $('bApprove').classList.toggle('hl', t >= C('c_approve') && t < C('c_hold'));
+  $('bHold').classList.toggle('hl', t >= C('c_hold') && t < C('c_fixreq'));
+  $('bFix').classList.toggle('hl', t >= C('c_fixreq') && t < C('c_logged'));
+
+  // S11 counters
+  $('st80').textContent = Math.round(80 * eo(k(t, C('c_eighty'), C('c_eighty', 1.0))));
+  $('st30').textContent = Math.round(30 * eo(k(t, C('c_thirty'), C('c_thirty', 1.0))));
+}
+
+let t = 0, playing = false, last = 0, audio = null;
+const RENDER = new URLSearchParams(location.search).get('render') === '1';
+window.__seek = (time) => {
+  t = time;
+  render(t);
+  // drive CSS keyframe animations (spinners, flow lines, caret) from the timeline
+  for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = (t * 1000) % 100000; } catch {} }
+};
+window.__duration = DUR;
+if (RENDER) {
+  $('start').style.display = 'none';
+  window.__seek(0);
+} else {
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('t')) { t = +qs.get('t'); $('start').style.display = 'none'; }
+  $('goBtn').onclick = () => {
+    $('start').style.display = 'none'; t = 0; playing = true; last = performance.now();
+    if (D.audio) { audio = new Audio(D.audio); audio.play(); }
+  };
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { playing = !playing; last = performance.now(); if (audio) { playing ? (audio.currentTime = t, audio.play()) : audio.pause(); } }
+    if (e.key === 'ArrowRight') { t += 5; if (audio) audio.currentTime = t; }
+    if (e.key === 'ArrowLeft') { t = Math.max(0, t - 5); if (audio) audio.currentTime = t; }
+  });
+  const loop = (now) => { if (playing) { t += (now - last) / 1000; if (t >= DUR) { t = DUR; playing = false; } } last = now; render(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

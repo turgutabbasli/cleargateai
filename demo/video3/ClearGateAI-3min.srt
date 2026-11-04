@@ -1,0 +1,319 @@
+1
+00:00:00,030 --> 00:00:03,020
+One wrong number on one document can stop
+
+2
+00:00:03,040 --> 00:00:04,460
+a container at the border.
+
+3
+00:00:04,480 --> 00:00:06,810
+The packing list says nine hundred and fifty
+
+4
+00:00:06,830 --> 00:00:07,500
+units.
+
+5
+00:00:07,520 --> 00:00:09,660
+The invoice says one thousand.
+
+6
+00:00:09,680 --> 00:00:11,850
+And while someone works out which one is
+
+7
+00:00:11,870 --> 00:00:14,640
+right, the shipment waits, and storage fees keep
+
+8
+00:00:14,660 --> 00:00:15,440
+adding up.
+
+9
+00:00:15,460 --> 00:00:19,570
+Today, customs officers and importers check these papers
+
+10
+00:00:19,590 --> 00:00:20,190
+by hand:
+
+11
+00:00:20,100 --> 00:00:23,480
+the commercial invoice, the packing list, and the
+
+12
+00:00:23,500 --> 00:00:26,570
+certificate of origin, line by line.
+
+13
+00:00:26,590 --> 00:00:29,070
+It's slow, it's easy to miss something, and
+
+14
+00:00:29,090 --> 00:00:33,170
+mismatched quantities or values can even hide under-declared
+
+15
+00:00:33,190 --> 00:00:34,500
+goods.
+
+16
+00:00:34,520 --> 00:00:36,670
+So we built ClearGateAI.
+
+17
+00:00:36,690 --> 00:00:39,340
+It checks a shipment's documents before the cargo
+
+18
+00:00:39,360 --> 00:00:42,540
+arrives, and it follows one simple principle:
+
+19
+00:00:42,560 --> 00:00:45,900
+detect, explain, recommend.
+
+20
+00:00:45,920 --> 00:00:47,770
+This is the real product.
+
+21
+00:00:47,790 --> 00:00:49,380
+We start a new check, give it a
+
+22
+00:00:49,400 --> 00:00:53,090
+shipment reference, and drop in the three documents,
+
+23
+00:00:53,110 --> 00:00:54,570
+as PDFs or photos.
+
+24
+00:00:54,590 --> 00:00:58,140
+ClearGateAI turns every page into an image the
+
+25
+00:00:58,160 --> 00:00:59,260
+AI can read.
+
+26
+00:00:59,280 --> 00:01:01,960
+When we press run, each document is read
+
+27
+00:01:01,980 --> 00:01:03,980
+by Meta's Muse Spark model, through the Meta
+
+28
+00:01:04,000 --> 00:01:05,680
+Model API.
+
+29
+00:01:05,700 --> 00:01:08,380
+It returns clean, structured data:
+
+30
+00:01:08,400 --> 00:01:13,730
+the item, quantity, gross weight, value, currency, country
+
+31
+00:01:13,750 --> 00:01:16,430
+of origin, whether there's a stamp or signature,
+
+32
+00:01:16,450 --> 00:01:18,300
+and its own confidence.
+
+33
+00:01:18,320 --> 00:01:22,250
+Then plain, auditable code compares every field.
+
+34
+00:01:22,270 --> 00:01:24,100
+Quantities must match.
+
+35
+00:01:24,120 --> 00:01:26,380
+Weights must be within two percent.
+
+36
+00:01:26,400 --> 00:01:29,300
+Values must agree wherever they appear.
+
+37
+00:01:29,320 --> 00:01:31,050
+The origin must match the certificate, and the
+
+38
+00:01:31,070 --> 00:01:34,140
+certificate must be stamped.
+
+39
+00:01:34,160 --> 00:01:36,380
+Here, it catches two problems:
+
+40
+00:01:36,400 --> 00:01:40,550
+fifty missing units, and a twenty-five-hundred-dollar value gap.
+
+41
+00:01:40,570 --> 00:01:43,020
+Each failed rule adds points to a risk
+
+42
+00:01:43,040 --> 00:01:43,820
+score.
+
+43
+00:01:43,840 --> 00:01:45,980
+Quantity, plus thirty-five.
+
+44
+00:01:46,000 --> 00:01:50,120
+Value, plus twenty.
+
+45
+00:01:50,140 --> 00:01:50,740
+Fifty-five out of a hundred:
+
+46
+00:01:50,190 --> 00:01:51,870
+amber, needs fix.
+
+47
+00:01:51,890 --> 00:01:53,020
+No black box.
+
+48
+00:01:53,040 --> 00:01:55,740
+The officer sees exactly why.
+
+49
+00:01:55,760 --> 00:01:58,780
+Next, the AI copilot explains it in plain
+
+50
+00:01:58,800 --> 00:01:59,820
+language.
+
+51
+00:01:59,840 --> 00:02:02,860
+The quantity gap could hide undeclared goods.
+
+52
+00:02:02,880 --> 00:02:05,720
+The value gap affects duties, and could mean
+
+53
+00:02:05,740 --> 00:02:07,040
+under-valuation.
+
+54
+00:02:07,060 --> 00:02:08,620
+Its recommendation:
+
+55
+00:02:08,640 --> 00:02:10,300
+hold for inspection.
+
+56
+00:02:10,320 --> 00:02:12,650
+But the AI only recommends.
+
+57
+00:02:12,670 --> 00:02:14,650
+The officer decides.
+
+58
+00:02:14,670 --> 00:02:17,740
+Approve, hold for inspection, or send a fix
+
+59
+00:02:17,760 --> 00:02:21,320
+request, and ClearGateAI drafts that message to the
+
+60
+00:02:21,340 --> 00:02:24,340
+importer, listing exactly what to correct.
+
+61
+00:02:24,360 --> 00:02:27,180
+Every decision is logged, and the full report
+
+62
+00:02:27,200 --> 00:02:28,830
+exports as a PDF.
+
+63
+00:02:28,850 --> 00:02:31,220
+We don't just claim it works.
+
+64
+00:02:31,240 --> 00:02:33,480
+We test it on twelve synthetic shipments with
+
+65
+00:02:33,500 --> 00:02:35,790
+deliberately planted errors.
+
+66
+00:02:35,810 --> 00:02:38,010
+On the live product, it caught ten out
+
+67
+00:02:38,030 --> 00:02:40,770
+of ten, with zero false alarms, in about
+
+68
+00:02:40,790 --> 00:02:43,210
+twenty-three seconds per shipment.
+
+69
+00:02:43,230 --> 00:02:46,200
+Next, we want ClearGateAI to work as an
+
+70
+00:02:46,220 --> 00:02:48,610
+AI layer on top of existing customs and
+
+71
+00:02:48,630 --> 00:02:49,900
+trade systems.
+
+72
+00:02:49,920 --> 00:02:51,070
+Our targets:
+
+73
+00:02:51,090 --> 00:02:54,570
+eighty percent less manual checking, and thirty percent
+
+74
+00:02:54,590 --> 00:02:56,060
+fewer clearance delays.
+
+75
+00:02:56,080 --> 00:02:57,500
+ClearGateAI.
+
+76
+00:02:57,520 --> 00:02:58,540
+Detect.
+
+77
+00:02:58,560 --> 00:02:59,580
+Explain.
+
+78
+00:02:59,600 --> 00:03:00,780
+Recommend.
+
+79
+00:03:00,800 --> 00:03:04,620
+Built by our team at Baku Engineering University,
+
+80
+00:03:04,640 --> 00:03:06,640
+for the Meta Hackathon.

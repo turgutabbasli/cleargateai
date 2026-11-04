@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+server/data
+.vercel
+.env*.local
+
+.vercel
+.env*
+!.env.example
+
+# demo media (video, voiceover, music) — kept out of the repo
+demo/video3/*.mp4
+demo/video3/*.mp3
+demo/video3/*.m4a
+demo/video3/*.wav

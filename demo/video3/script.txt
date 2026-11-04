@@ -1,0 +1,23 @@
+One wrong number on one document can stop a container at the border. The packing list says nine hundred and fifty units. The invoice says one thousand. And while someone works out which one is right, the shipment waits, and storage fees keep adding up.
+
+Today, customs officers and importers check these papers by hand: the commercial invoice, the packing list, and the certificate of origin, line by line. It's slow, it's easy to miss something, and mismatched quantities or values can even hide under-declared goods.
+
+So we built ClearGateAI. It checks a shipment's documents before the cargo arrives, and it follows one simple principle: detect, explain, recommend.
+
+This is the real product. We start a new check, give it a shipment reference, and drop in the three documents, as PDFs or photos. ClearGateAI turns every page into an image the AI can read.
+
+When we press run, each document is read by Meta's Muse Spark model, through the Meta Model API. It returns clean, structured data: the item, quantity, gross weight, value, currency, country of origin, whether there's a stamp or signature, and its own confidence.
+
+Then plain, auditable code compares every field. Quantities must match. Weights must be within two percent. Values must agree wherever they appear. The origin must match the certificate, and the certificate must be stamped. Here, it catches two problems: fifty missing units, and a twenty-five-hundred-dollar value gap.
+
+Each failed rule adds points to a risk score. Quantity, plus thirty-five. Value, plus twenty. Fifty-five out of a hundred: amber, needs fix. No black box. The officer sees exactly why.
+
+Next, the AI copilot explains it in plain language. The quantity gap could hide undeclared goods. The value gap affects duties, and could mean under-valuation. Its recommendation: hold for inspection.
+
+But the AI only recommends. The officer decides. Approve, hold for inspection, or send a fix request, and ClearGateAI drafts that message to the importer, listing exactly what to correct. Every decision is logged, and the full report exports as a PDF.
+
+We don't just claim it works. We test it on twelve synthetic shipments with deliberately planted errors. On the live product, it caught ten out of ten, with zero false alarms, in about twenty-three seconds per shipment.
+
+Next, we want ClearGateAI to work as an AI layer on top of existing customs and trade systems. Our targets: eighty percent less manual checking, and thirty percent fewer clearance delays.
+
+ClearGateAI. Detect. Explain. Recommend. Built by our team at Baku Engineering University, for the Meta Hackathon.

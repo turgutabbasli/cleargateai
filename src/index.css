@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #060911;
+  color: #e5e9f2;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-ai text-white hover:bg-blue-500;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white/[0.03] text-slate-200 hover:bg-white/[0.07];
+  }
+  .btn-ok {
+    @apply btn bg-ok text-white hover:bg-emerald-400;
+  }
+  .btn-warn {
+    @apply btn bg-warn text-slate-950 hover:bg-amber-400;
+  }
+  .btn-bad {
+    @apply btn bg-bad text-white hover:bg-red-400;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-ai focus:outline-none focus:ring-2 focus:ring-ai/30;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-white sm:text-3xl;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-in { animation: toast-in 0.2s ease-out; }

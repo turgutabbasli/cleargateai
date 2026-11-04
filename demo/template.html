@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClearGateAI — 45s Product Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ClearGateAI MVP design tokens (tailwind.config.js) */
+  :root {
+    --bg: #060911; --card: #0D1322; --line: #1C2538;
+    --ok: #10B981; --warn: #F59E0B; --bad: #EF4444; --ai: #3B82F6;
+    --t1: #F1F5F9; --t2: #CBD5E1; --t3: #94A3B8; --t4: #64748B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--t1); -webkit-font-smoothing: antialiased; }
+  body.playing, body.playing * { cursor: none !important; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  #viewport { position: fixed; inset: 0; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); transform-origin: center center; }
+
+  [data-in] { opacity: 0; will-change: opacity, transform; }
+  .scene { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+
+  /* ---------- MVP components ---------- */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+  .nav { position: absolute; left: 0; right: 0; top: 0; height: 84px; border-bottom: 1px solid var(--line); background: rgba(6,9,17,.9); display: flex; align-items: center; padding: 0 96px; gap: 28px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+  .logo .mark { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, rgba(16,185,129,.95), rgba(59,130,246,.95)); display: grid; place-items: center; }
+  .logo b { color: var(--ok); font-weight: 800; }
+  .navlinks { display: flex; gap: 6px; margin-left: 24px; }
+  .navlinks span { padding: 9px 16px; border-radius: 10px; font-size: 17px; color: var(--t3); font-weight: 500; }
+  .navlinks span.act { background: rgba(255,255,255,.07); color: #fff; }
+  .badge-ai { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; border: 1px solid rgba(59,130,246,.35); background: rgba(59,130,246,.1); color: #93C5FD; font-weight: 600; font-size: 15px; padding: 7px 16px; border-radius: 999px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; font-weight: 700; font-size: 18px; padding: 14px 24px; }
+  .btn-primary { background: var(--ai); color: #fff; }
+  .btn-ok { background: var(--ok); color: #fff; } .btn-warn { background: var(--warn); color: #0b1020; } .btn-bad { background: var(--bad); color: #fff; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 700; border: 1px solid; white-space: nowrap; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .pill.amber { color: var(--warn); background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.3); } .pill.amber i { background: var(--warn); }
+  .pill.grey { color: var(--t2); background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); font-weight: 600; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--t3); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: rgba(13,19,34,.8); }
+  .tag.blue { color: #93C5FD; border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.1); }
+  .tag.dash { border-style: dashed; }
+
+  /* ---------- Scene 1: port ---------- */
+  #s1 { background: radial-gradient(120% 80% at 50% 0%, #0d1a33 0%, #060911 60%); }
+  #port { position: absolute; inset: 0; transform-origin: 62% 70%; }
+  .sky-glow { position: absolute; left: -10%; right: -10%; top: 420px; height: 260px; background: radial-gradient(50% 50% at 50% 50%, rgba(59,130,246,.18), transparent 70%); }
+  .crane { position: absolute; bottom: 360px; width: 16px; background: #1b2a44; }
+  .crane::before { content: ''; position: absolute; top: 0; left: -150px; width: 420px; height: 14px; background: #1b2a44; }
+  .crane::after { content: ''; position: absolute; top: 14px; left: 120px; width: 3px; height: 120px; background: #24385a; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(#0a1222, #070b14); border-top: 1px solid #16233b; }
+  .ctr { position: absolute; height: 46px; border-radius: 3px; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 3px, transparent 3px 14px); box-shadow: inset 0 -6px 0 rgba(0,0,0,.25); }
+  .truck { position: absolute; bottom: 92px; height: 70px; }
+  .truck .box { position: absolute; left: 0; bottom: 18px; width: 210px; height: 52px; border-radius: 3px; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 3px, transparent 3px 14px); }
+  .truck .cab { position: absolute; left: 214px; bottom: 18px; width: 54px; height: 44px; border-radius: 6px 12px 3px 3px; background: #2a3b5c; }
+  .truck .w { position: absolute; bottom: 0; width: 22px; height: 22px; border-radius: 50%; background: #0b1120; border: 4px solid #2f3e5a; }
+  .gate { position: absolute; bottom: 92px; left: 1240px; }
+  .gate .post { position: absolute; bottom: 0; width: 18px; height: 150px; background: #24324d; border-radius: 4px; }
+  .gate .bar { position: absolute; bottom: 120px; left: 8px; width: 320px; height: 16px; border-radius: 8px; background: repeating-linear-gradient(90deg, #EF4444 0 26px, #f8fafc 26px 52px); transform-origin: 0 50%; }
+  .gate .lamp { position: absolute; bottom: 152px; left: -6px; width: 30px; height: 30px; border-radius: 50%; background: #EF4444; box-shadow: 0 0 40px 12px rgba(239,68,68,.55); }
+  .hold { position: absolute; left: 1290px; top: 590px; }
+  .hook-text { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -0.035em; line-height: .95; }
+  .hook-text span { display: inline-block; }
+  .cost { position: absolute; right: 120px; top: 120px; width: 470px; padding: 26px 30px; }
+  .cost .big { font-size: 76px; font-weight: 800; color: var(--bad); letter-spacing: -0.03em; }
+  .docchip { position: absolute; padding: 16px 20px; border-radius: 16px; background: rgba(13,19,34,.92); border: 1px solid var(--line); font-size: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+
+  /* ---------- Scene 2 ---------- */
+  .page { position: absolute; left: 96px; right: 96px; top: 84px; bottom: 0; }
+  .h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+  .sub { font-size: 20px; color: var(--t3); margin-top: 10px; }
+  .field { border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 15px 18px; font-size: 19px; }
+  .upbox { position: absolute; top: 352px; width: 552px; height: 520px; padding: 22px; }
+  .upbox .num { width: 30px; height: 30px; border-radius: 50%; background: rgba(59,130,246,.15); color: #93C5FD; font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+  .upbox .drop { position: absolute; left: 22px; right: 22px; top: 74px; height: 350px; border: 2px dashed var(--line); border-radius: 16px; display: grid; place-items: center; color: var(--t4); font-size: 18px; text-align: center; }
+  .upbox .thumb { position: absolute; left: 22px; right: 22px; top: 74px; height: 350px; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .upbox .thumb img { width: 100%; display: block; }
+  .upbox .meta { position: absolute; left: 22px; right: 22px; bottom: 26px; display: flex; align-items: center; gap: 12px; }
+  .runbar { position: absolute; left: 0; right: 0; bottom: 34px; height: 92px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; }
+  .ripple { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255,255,255,.8); transform: translate(-50%,-50%); opacity: 0; pointer-events: none; }
+
+  .proc { position: absolute; left: 50%; top: 150px; width: 820px; margin-left: -410px; padding: 40px 44px; }
+  .step { display: flex; align-items: center; gap: 18px; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-top: 12px; font-size: 21px; font-weight: 500; color: var(--t4); transition: background .25s, border-color .25s, color .25s; }
+  .step .ic { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid #334155; flex: none; display: grid; place-items: center; transition: all .25s; }
+  .step .tm { margin-left: auto; font-size: 18px; color: var(--t3); }
+  .step.run { border-color: rgba(59,130,246,.45); background: rgba(59,130,246,.06); color: var(--t1); }
+  .step.run .ic { border-color: var(--ai); border-right-color: transparent; animation: spin .7s linear infinite; }
+  .step.done { border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.05); color: var(--t1); }
+  .step.done .ic { border-color: var(--ok); background: var(--ok); }
+  .step.done .ic::after { content: ''; width: 9px; height: 5px; border-left: 3px solid #06110c; border-bottom: 3px solid #06110c; transform: translateY(-1px) rotate(-45deg); }
+  .step.done .tm { color: var(--ok); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .doccol { position: absolute; top: 168px; width: 548px; }
+  .doccol .paper { position: relative; height: 390px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .doccol .paper img { width: 100%; display: block; }
+  .scan { position: absolute; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, rgba(59,130,246,0), rgba(59,130,246,.28) 85%, rgba(96,165,250,1) 100%); box-shadow: 0 6px 24px rgba(59,130,246,.6); }
+  .chips { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 9px 14px; }
+  .chip .k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--t4); }
+  .chip .v { font-size: 21px; font-weight: 700; margin-top: 2px; }
+  .chip.on { border-color: var(--bad); background: rgba(239,68,68,.08); box-shadow: 0 0 0 1px rgba(239,68,68,.4), 0 0 30px rgba(239,68,68,.25); }
+  .chip.on .v { color: #FCA5A5; }
+
+  .cmp { position: absolute; left: 0; right: 0; top: 168px; padding: 10px 32px 18px; }
+  .cmp table { width: 100%; border-collapse: collapse; font-size: 21px; }
+  .cmp th { text-align: left; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--t4); font-weight: 700; padding: 18px 16px; border-bottom: 1px solid var(--line); }
+  .cmp td { padding: 17px 16px; border-bottom: 1px solid rgba(28,37,56,.7); color: var(--t2); }
+  .cmp td .hv { display: inline-block; padding: 2px 10px; margin-left: -10px; border-radius: 8px; }
+  .cmp tr.on td.hot .hv { background: rgba(239,68,68,.22); color: #fff; box-shadow: 0 0 0 1px rgba(239,68,68,.7), 0 0 26px rgba(239,68,68,.45); }
+  .cmp td small { display: block; font-size: 13px; color: var(--t4); margin-top: 3px; }
+  .cmp tr.on td { background: rgba(239,68,68,.07); }
+  .cmp tr.on td.bv { color: #FCA5A5; font-weight: 700; }
+  .mb { display: inline-flex; border-radius: 8px; border: 1px solid; padding: 4px 10px; font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+  .mb.m { color: var(--ok); background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.3); }
+  .mb.na { color: var(--t3); background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+  .mb.x { color: var(--t4); background: transparent; border-color: var(--line); }
+  tr.on .mb.x { color: var(--bad); background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.45); }
+  .alert { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 36px; display: flex; align-items: center; gap: 22px; padding: 22px 34px; border-radius: 20px; border: 1px solid rgba(239,68,68,.5); background: rgba(239,68,68,.12); box-shadow: 0 0 80px rgba(239,68,68,.25); white-space: nowrap; }
+  .alert b { font-size: 30px; font-weight: 900; letter-spacing: .01em; color: #FECACA; }
+
+  /* ---------- Scene 3 ---------- */
+  .topbar { position: absolute; left: 0; right: 0; top: 116px; height: 120px; padding: 0 34px; display: flex; align-items: center; justify-content: space-between; border-left: 5px solid var(--warn); }
+  .risk { position: absolute; left: 0; top: 268px; width: 600px; height: 620px; padding: 32px; }
+  .gauge { position: relative; width: 260px; height: 260px; margin: 18px auto 0; }
+  .gauge svg { transform: rotate(-90deg); }
+  .gauge .val { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .gauge .val b { font-size: 92px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+  .rule { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.03); font-size: 18px; margin-top: 8px; color: var(--t2); }
+  .rule .pt { margin-left: auto; font-weight: 800; }
+  .ck { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 900; flex: none; }
+  .ck.ok { background: rgba(16,185,129,.15); color: var(--ok); } .ck.bad { background: rgba(239,68,68,.15); color: var(--bad); }
+  .cop { position: absolute; left: 632px; right: 0; top: 268px; height: 620px; padding: 32px; }
+  .col3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 22px; }
+  .der { border: 1px solid var(--line); background: rgba(6,9,17,.5); border-radius: 18px; padding: 24px; height: 470px; transition: border-color .35s, box-shadow .35s; }
+  .der.live { border-color: rgba(59,130,246,.55); box-shadow: 0 0 0 1px rgba(59,130,246,.25), 0 0 40px rgba(59,130,246,.12); }
+  .der h4 { font-size: 15px; font-weight: 800; letter-spacing: .12em; color: var(--t3); }
+  .der p { font-size: 20px; line-height: 1.5; color: var(--t2); margin-top: 16px; }
+  .der .it b { display: block; color: #FCA5A5; font-size: 20px; margin-top: 16px; }
+  .der .it span { display: block; font-size: 18px; line-height: 1.45; color: var(--t2); margin-top: 4px; }
+  .rec { font-size: 40px; font-weight: 900; color: var(--bad); letter-spacing: -0.02em; line-height: 1.05; margin-top: 20px; }
+  .decide { position: absolute; left: 0; right: 0; top: 916px; padding: 22px 32px; display: flex; align-items: center; gap: 16px; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--ai); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tagline { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 50%, rgba(6,9,17,.82), rgba(6,9,17,.96)); }
+  .tagline h2 { font-size: 92px; font-weight: 900; letter-spacing: -0.04em; text-align: center; line-height: 1.02; }
+  .grad { background: linear-gradient(90deg, #10B981, #3B82F6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Scene 4 ---------- */
+  #s4 { background: radial-gradient(90% 70% at 50% 30%, #0b1630 0%, #060911 65%); }
+  .sys { position: absolute; top: 254px; width: 430px; height: 120px; padding: 0 28px; display: flex; align-items: center; gap: 18px; font-size: 24px; font-weight: 700; }
+  .sys .ico { width: 54px; height: 54px; border-radius: 14px; background: rgba(148,163,184,.1); display: grid; place-items: center; }
+  .layer { position: absolute; left: 360px; right: 360px; top: 530px; height: 150px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 26px; background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(59,130,246,.2)); border: 1px solid rgba(96,165,250,.55); box-shadow: 0 0 120px rgba(59,130,246,.25); }
+  .outcome { position: absolute; left: 610px; right: 610px; top: 840px; height: 96px; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #A7F3D0; border-radius: 20px; border: 1px solid rgba(16,185,129,.45); background: rgba(16,185,129,.1); }
+  .flow { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(var(--line), var(--line)); overflow: hidden; }
+  .flow::after { content: ''; position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(transparent, #60A5FA, transparent); animation: flow 1.1s linear infinite; }
+  @keyframes flow { from { top: -40%; } to { top: 100%; } }
+  .stat { position: absolute; top: 330px; width: 780px; height: 420px; padding: 44px 48px; }
+  .stat .n { font-size: 190px; font-weight: 900; letter-spacing: -0.06em; line-height: .95; }
+  .stat .d { font-size: 38px; font-weight: 800; letter-spacing: -0.01em; margin-top: 14px; }
+  .measured { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 800px; display: flex; gap: 0; border-radius: 22px; overflow: hidden; }
+  .measured div { padding: 22px 38px; font-size: 21px; color: var(--t2); border-right: 1px solid var(--line); white-space: nowrap; }
+  .measured div:last-child { border-right: 0; }
+  .measured b { font-size: 34px; color: #fff; font-weight: 900; margin-right: 10px; }
+  .final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(60% 55% at 50% 45%, #0e1d3d 0%, #060911 70%); }
+  .final .mk { width: 168px; height: 168px; border-radius: 44px; background: linear-gradient(135deg, rgba(16,185,129,.95), rgba(59,130,246,.95)); display: grid; place-items: center; box-shadow: 0 0 140px rgba(59,130,246,.45); }
+  .final .word { font-size: 132px; font-weight: 900; letter-spacing: -0.05em; margin-top: 36px; }
+  .final .word b { color: var(--ok); }
+
+  /* ---------- Overlays ---------- */
+  #vcursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 50; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+  #caption { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); max-width: 1500px; text-align: center; font-size: 34px; font-weight: 600; line-height: 1.3; padding: 12px 26px; border-radius: 14px; background: rgba(0,0,0,.72); color: #fff; z-index: 60; display: none; }
+  body.captions #caption { display: block; }
+  #caption:empty { display: none !important; }
+  #start { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(60% 55% at 50% 45%, #0e1d3d 0%, #060911 72%); }
+  #start .go { margin-top: 56px; font-size: 30px; font-weight: 800; padding: 26px 52px; border-radius: 20px; border: 0; background: var(--ai); color: #fff; cursor: pointer; box-shadow: 0 0 0 0 rgba(59,130,246,.6); animation: pulse 2s infinite; font-family: inherit; }
+  #start .go:hover { background: #2563EB; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,.55); } 70% { box-shadow: 0 0 0 26px rgba(59,130,246,0); } 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); } }
+  .keys { margin-top: 34px; display: flex; gap: 22px; color: var(--t4); font-size: 18px; }
+  .keys kbd { font-family: inherit; font-weight: 700; color: var(--t2); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px; padding: 2px 9px; margin-right: 6px; background: var(--card); }
+  #hud { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(13,19,34,.92); border: 1px solid var(--line); opacity: 0; transition: opacity .3s; font-family: Inter, sans-serif; }
+  #hud.show { opacity: 1; }
+  #hud button { font: 600 14px Inter, sans-serif; color: #e2e8f0; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 9px; padding: 8px 13px; cursor: pointer; }
+  #hud button:hover { background: rgba(255,255,255,.12); }
+  #hud .bar { width: 260px; height: 6px; border-radius: 3px; background: #1c2538; overflow: hidden; }
+  #hud .bar i { display: block; height: 100%; width: 0; background: var(--ai); }
+  #hud .tc { font: 600 13px 'JetBrains Mono', monospace; color: #94a3b8; min-width: 88px; text-align: right; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- =================== SCENE 1 — HOOK (0–6s) =================== -->
+<section class="scene" id="s1" data-in="0" data-out="6.4" data-dur="0.01" data-anim="fade">
+  <div id="port">
+    <div class="sky-glow"></div>
+    <div class="crane" style="left:300px;height:420px"></div>
+    <div class="crane" style="left:760px;height:470px"></div>
+    <div class="crane" style="left:1500px;height:440px"></div>
+    <div class="ground"></div>
+    <div id="stack"></div>
+    <div id="trucks"></div>
+    <div class="gate"><div class="post"></div><div class="bar"></div><div class="lamp" id="lamp"></div></div>
+  </div>
+
+  <div class="docchip" style="left:220px;top:250px" data-in="1.0" data-anim="pop">
+    <div class="label" style="font-size:12px">Commercial Invoice</div>
+    <div style="font-size:30px;font-weight:800;margin-top:4px">1,000 units</div>
+  </div>
+  <div class="docchip" style="left:520px;top:320px;border-color:rgba(239,68,68,.6);box-shadow:0 0 60px rgba(239,68,68,.3)" data-in="1.5" data-anim="pop">
+    <div class="label" style="font-size:12px;color:#FCA5A5">Packing List</div>
+    <div style="font-size:30px;font-weight:800;margin-top:4px;color:#FCA5A5">950 units</div>
+  </div>
+
+  <div class="card cost" data-in="3.0" data-anim="left">
+    <div class="label">Container on customs hold</div>
+    <div class="big mono" id="costN">$0</div>
+    <div style="font-size:19px;color:var(--t3);margin-top:4px">storage &amp; demurrage · <span id="costD">day 1</span></div>
+    <div class="tag dash" style="margin-top:16px;font-size:13px">Illustrative example</div>
+  </div>
+
+  <div class="abs" style="left:0;right:0;top:540px;height:420px;background:linear-gradient(rgba(6,9,17,0),rgba(6,9,17,.88) 30%,rgba(6,9,17,.88) 75%,rgba(6,9,17,0))"></div>
+  <div class="hook-text" style="top:610px;font-size:118px" id="hook1">
+    <span data-in="0.25" data-anim="up">ONE</span> <span data-in="0.45" data-anim="up">SMALL</span> <span data-in="0.65" data-anim="up">DOCUMENT</span> <span data-in="0.9" data-anim="up" style="color:var(--bad)">ERROR.</span>
+  </div>
+  <div class="hook-text" style="top:760px;font-size:84px;color:var(--t2)" data-in="3.0" data-anim="up">
+    THOUSANDS IN <span style="color:var(--bad)">UNNECESSARY COSTS.</span>
+  </div>
+</section>
+
+<!-- =================== SCENE 2 — DOCUMENT AI (6–18s) =================== -->
+<section class="scene" id="s2" data-in="6.0" data-out="18.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span class="act">New Check</span><span>History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+
+  <!-- 2a: upload (6.0–9.4) -->
+  <div class="page" data-in="6.0" data-out="9.5" data-anim="fade">
+    <div style="position:absolute;top:48px">
+      <div class="h1">New check</div>
+      <div class="sub">Upload the three documents for one shipment. ClearGateAI reads each one with an AI vision model and cross-checks the fields.</div>
+    </div>
+    <div class="card" style="position:absolute;top:196px;left:0;right:0;padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div><div class="label" style="margin-bottom:8px">Shipment reference</div><div class="field mono">__REF__</div></div>
+      <div><div class="label" style="margin-bottom:8px">Importer name</div><div class="field">__IMPORTER__</div></div>
+    </div>
+    __UPLOADBOXES__
+    <div class="card runbar" style="bottom:28px">
+      <div style="font-size:19px;color:var(--t3)" id="readyTxt">0/3 documents uploaded.</div>
+      <div class="btn btn-primary" id="runBtn" style="font-size:20px;padding:16px 34px;opacity:.4">▶ Run check</div>
+    </div>
+  </div>
+
+  <!-- 2b: processing (9.4–12.3) -->
+  <div class="page" data-in="9.4" data-out="12.4" data-anim="pop">
+    <div class="card proc">
+      <div class="label" style="color:var(--ai)">Processing __REF__</div>
+      <div style="font-size:34px;font-weight:800;margin:6px 0 14px">Checking your documents</div>
+      __STEPS__
+      <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:17px;color:var(--t4)"><span>Total (real run, Meta Model API)</span><span class="mono" id="procTotal">0.0 s</span></div>
+    </div>
+    <div class="tag" style="position:absolute;left:50%;transform:translateX(-50%);top:880px" >Real timings shown · playback sped up</div>
+  </div>
+
+  <!-- 2c: AI document reading (12.3–15.3) -->
+  <div class="page" data-in="12.3" data-out="15.35" data-anim="fade">
+    <div style="position:absolute;top:44px;display:flex;align-items:center;gap:18px">
+      <div class="h1" style="font-size:42px">AI document reading</div>
+      <div class="tag blue">✦ Extracted by Meta Model API · __MODEL__</div>
+    </div>
+    <div style="position:absolute;top:120px;font-size:19px;color:var(--t3)">Each page image is read by the model and returned as structured JSON — then compared by plain, auditable rules.</div>
+    __DOCCOLS__
+  </div>
+
+  <!-- 2d: cross-check (15.3–18.3) -->
+  <div class="page" data-in="15.3" data-anim="fade">
+    <div style="position:absolute;top:44px;display:flex;align-items:center;gap:18px">
+      <div class="h1" style="font-size:42px">Cross-check</div>
+      <div class="tag">Rules engine · code, not AI</div>
+    </div>
+    <div class="card cmp">
+      <table>
+        <thead><tr><th style="width:24%">Field</th><th>Commercial Invoice</th><th>Packing List</th><th>Certificate of Origin</th><th style="width:12%">Status</th></tr></thead>
+        <tbody>__ROWS__</tbody>
+      </table>
+    </div>
+    <div class="alert" data-in="16.4" data-anim="pop">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <b>2 CRITICAL INCONSISTENCIES DETECTED</b>
+      <span class="pill" style="color:#FCA5A5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)">Quantity −50 units</span>
+      <span class="pill" style="color:#FCA5A5;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)">Value +$2,500</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SCENE 3 — RISK + COPILOT (18–32s) =================== -->
+<section class="scene" id="s3" data-in="18.0" data-out="32.3" data-anim="scene">
+  <div class="nav">
+    <div class="logo"><div class="mark">__SHIELD__</div>ClearGate<b>AI</b></div>
+    <div class="navlinks"><span>Home</span><span>New Check</span><span class="act">History</span><span>Test Results</span><span>About</span></div>
+    <div class="badge-ai">✦ Built with Meta Model API</div>
+    <div class="btn btn-primary" style="font-size:16px;padding:11px 18px">＋ New Check</div>
+  </div>
+  <div class="page" style="top:0">
+    <div class="card topbar" data-in="18.2" data-anim="up">
+      <div>
+        <div class="label">Shipment</div>
+        <div class="mono" style="font-size:34px;font-weight:700;margin-top:2px">__REF__</div>
+        <div style="font-size:18px;color:var(--t3)">__IMPORTER__</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;font-size:19px;color:var(--t3)">
+        <span>⏱ __TOTAL__ (real run)</span>
+        <span class="pill amber"><i></i>AMBER · Needs fix</span>
+        <span class="pill grey" id="decPill">Pending</span>
+      </div>
+    </div>
+
+    <div class="card risk" data-in="18.5" data-anim="up">
+      <div style="font-size:24px;font-weight:800">Risk score</div>
+      <div class="gauge">
+        <svg width="260" height="260" viewBox="0 0 180 180"><circle cx="90" cy="90" r="72" fill="none" stroke="#1C2538" stroke-width="14"/><circle id="gArc" cx="90" cy="90" r="72" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg>
+        <div class="val"><div><b id="gNum">0</b><div style="color:var(--t4);font-size:18px">/ 100</div></div></div>
+      </div>
+      <div style="margin-top:20px">
+        __RULES__
+      </div>
+      <div style="font-size:14px;color:var(--t4);margin-top:12px">0–24 Low · 25–59 Needs fix · 60–100 High. Every point comes from a visible rule.</div>
+    </div>
+
+    <div class="card cop" data-in="18.8" data-anim="up">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:24px;font-weight:800">AI copilot <span style="color:var(--t3);font-weight:600;font-size:20px">— Detect → Explain → Recommend</span></div>
+        <div class="tag blue">✦ __MODEL__</div>
+      </div>
+      <div class="col3">
+        <div class="der" data-live="22.0" data-live-end="24.6">
+          <h4>🔍 DETECT</h4>
+          __DETECT__
+        </div>
+        <div class="der" data-live="24.6" data-live-end="27.6">
+          <h4>🧠 EXPLAIN</h4>
+          <p><span data-type="__EXPLAIN__" data-type-in="24.7" data-type-end="27.4"></span></p>
+        </div>
+        <div class="der" data-live="27.6" data-live-end="29.8">
+          <h4>⚡ RECOMMEND</h4>
+          <div class="rec" data-in="27.8" data-anim="pop">__RECOMMEND__</div>
+          <p data-in="28.4" data-anim="up" style="font-size:17px;color:var(--t3)">AI only recommends.<br/>The customs officer decides.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card decide" data-in="19.2" data-anim="up">
+      <span style="font-size:19px;font-weight:700;margin-right:10px">Officer decision</span>
+      <div class="btn btn-ok" style="font-size:17px;padding:12px 20px">✓ Approve</div>
+      <div class="btn btn-warn" id="fixBtn" style="font-size:17px;padding:12px 20px">➤ Send fix request to importer</div>
+      <div class="btn btn-bad" style="font-size:17px;padding:12px 20px">⛨ Hold for inspection</div>
+      <span style="margin-left:auto;font-size:16px;color:var(--t4)">Every decision is logged with a timestamp</span>
+    </div>
+  </div>
+
+  <div class="tagline" data-in="30.1" data-anim="fade" data-dur="0.35">
+    <h2><span data-in="30.2" data-anim="up">AI THAT DOESN'T JUST DETECT.</span><br/><span class="grad" data-in="30.75" data-anim="up">IT EXPLAINS.</span></h2>
+  </div>
+</section>
+
+<!-- =================== SCENE 4 — IMPACT + REVEAL (32–45s) =================== -->
+<section class="scene" id="s4" data-in="32.0" data-anim="scene">
+  <!-- 4a architecture -->
+  <div class="abs" style="inset:0" data-in="32.0" data-out="36.7" data-anim="fade">
+    <div class="abs" style="left:0;right:0;top:56px;text-align:center">
+      <div style="font-size:54px;font-weight:900;letter-spacing:-0.03em">An AI layer for the systems you already use</div>
+      <div class="tag dash" style="margin-top:18px;font-size:16px">Planned integration architecture — not yet connected to any government system</div>
+    </div>
+    <div class="abs label" style="left:0;right:0;top:222px;text-align:center" data-in="32.3" data-anim="fade">Existing trade systems</div>
+    __SYSTEMS__
+    <div class="flow" style="left:520px;top:374px;height:156px" data-in="33.4" data-anim="fade"></div>
+    <div class="flow" style="left:958px;top:374px;height:156px" data-in="33.4" data-anim="fade"></div>
+    <div class="flow" style="left:1396px;top:374px;height:156px" data-in="33.4" data-anim="fade"></div>
+    <div class="layer" data-in="33.8" data-anim="pop">
+      <div class="logo" style="font-size:44px"><div class="mark" style="width:70px;height:70px;border-radius:18px">__SHIELD_BIG__</div>ClearGate<b>AI</b></div>
+      <div style="font-size:24px;color:var(--t2);font-weight:600;border-left:1px solid rgba(148,163,184,.3);padding-left:26px">AI intelligence layer<br/><span style="color:#93C5FD">Detect · Explain · Recommend</span></div>
+    </div>
+    <div class="flow" style="left:958px;top:680px;height:160px" data-in="35.0" data-anim="fade"></div>
+    <div class="outcome" data-in="35.3" data-anim="up">Faster, smarter document verification</div>
+  </div>
+
+  <!-- 4b stats -->
+  <div class="abs" style="inset:0" data-in="36.7" data-out="40.6" data-anim="fade">
+    <div class="abs" style="left:0;right:0;top:150px;text-align:center"><span class="tag dash" style="font-size:17px">Projected targets — not yet independently measured</span></div>
+    <div class="card stat" style="left:150px" data-in="36.9" data-anim="up">
+      <div class="n grad"><span id="st80">0</span>%</div>
+      <div class="d">LESS MANUAL VERIFICATION</div>
+      <div style="font-size:19px;color:var(--t3);margin-top:12px">Target reduction in manual document-checking workload</div>
+    </div>
+    <div class="card stat" style="left:990px" data-in="37.2" data-anim="up">
+      <div class="n grad"><span id="st30">0</span>%</div>
+      <div class="d">FEWER CLEARANCE DELAYS</div>
+      <div style="font-size:19px;color:var(--t3);margin-top:12px">Target reduction in border clearance delays</div>
+    </div>
+    <div class="card measured" data-in="38.3" data-anim="up">
+      <div style="color:var(--ok);font-weight:800;font-size:18px;letter-spacing:.08em;display:grid;place-items:center">MEASURED TODAY</div>
+      <div><b>__FOUND__</b>planted errors detected</div>
+      <div><b>__FALSE__</b>false alarms</div>
+      <div><b>__AVG__</b>avg per shipment</div>
+      <div style="font-size:16px;color:var(--t4)">12-shipment synthetic test set<br/>live MVP · __MODEL__</div>
+    </div>
+  </div>
+
+  <!-- 4c final -->
+  <div class="final" data-in="40.6" data-anim="fade" data-dur="0.6">
+    <div class="mk" data-in="40.8" data-anim="logo">__SHIELD_XL__</div>
+    <div class="word" data-in="41.4" data-anim="up">ClearGate<b>AI</b></div>
+    <div style="font-size:42px;font-weight:700;color:var(--t2);margin-top:6px" data-in="41.9" data-anim="up">Detect. Explain. <span class="grad">Recommend.</span></div>
+    <div style="margin-top:56px;font-size:24px;color:var(--t3);font-weight:600" data-in="42.6" data-anim="up">Built by the Baku Engineering University Team · <span style="color:#fff">Meta Hackathon</span></div>
+    <div style="margin-top:12px;font-size:18px;color:var(--t4)" data-in="43.0" data-anim="up">Adam Hasanov · Tariyel Jabrailov · Turgut Abbasli · Ravan Guliyev</div>
+    <div class="tag blue" style="margin-top:26px;font-size:16px" data-in="43.3" data-anim="up">✦ Powered by Meta Model API · __MODEL__</div>
+  </div>
+</section>
+
+<!-- virtual cursor -->
+<svg id="vcursor" viewBox="0 0 24 24" style="opacity:0"><path d="M4 2l15 8.5-6.6 1.6L9.6 19z" fill="#fff" stroke="#0b1020" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="ripple" id="ripple"></div>
+<div id="caption"></div>
+
+<!-- start screen -->
+<div id="start">
+  <div class="logo" style="font-size:64px"><div class="mark" style="width:96px;height:96px;border-radius:26px">__SHIELD_START__</div>ClearGate<b>AI</b></div>
+  <div style="font-size:28px;color:var(--t3);margin-top:22px;font-weight:600">45-second product demo · real MVP output from Meta Model API</div>
+  <button class="go" id="goBtn">▶ START AUTO-PLAY DEMO</button>
+  <div class="keys"><span><kbd>F</kbd>fullscreen</span><span><kbd>Space</kbd>pause</span><span><kbd>R</kbd>restart</span><span><kbd>C</kbd>captions</span><span><kbd>←</kbd><kbd>→</kbd>seek</span></div>
+</div>
+
+</div></div>
+
+<div id="hud">
+  <button id="hPlay">❚❚ Pause</button>
+  <button id="hRestart">⟲ Restart</button>
+  <button id="hCap">CC Captions</button>
+  <button id="hFs">⛶ Fullscreen</button>
+  <div class="bar"><i id="hBar"></i></div>
+  <div class="tc" id="hTc">0.0 / 45.0</div>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const DUR = 45;
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll('img[data-img]').forEach((i) => { i.src = D.images[i.dataset.img]; });
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const k = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+/* ---------- fit 1920×1080 stage to the window ---------- */
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+/* ---------- scene 1 port: deterministic containers + trucks ---------- */
+(function buildPort() {
+  let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const cols = ['#7f1d1d', '#1e3a5f', '#334155', '#7c2d12', '#14532d', '#1e40af', '#475569', '#92400e'];
+  let html = '';
+  for (let row = 0; row < 5; row++) {
+    let x = 40 + row * 22;
+    while (x < 1180) {
+      const w = rnd() > .5 ? 210 : 110;
+      if (rnd() > .1) html += `<div class="ctr" style="left:${x}px;bottom:${380 + row * 48}px;width:${w}px;background-color:${cols[Math.floor(rnd() * cols.length)]};opacity:${.55 + row * .07}"></div>`;
+      x += w + 6;
+    }
+  }
+  $('stack').innerHTML = html;
+  let t = '';
+  [[120, '#1e3a5f'], [440, '#7f1d1d'], [760, '#334155'], [1000, '#1e40af']].forEach(([x, c], i) => {
+    t += `<div class="truck" style="left:${x - 40}px" ${i === 3 ? 'id="badTruck"' : ''}><div class="box" style="background-color:${c}"></div><div class="cab"></div><div class="w" style="left:20px"></div><div class="w" style="left:150px"></div><div class="w" style="left:226px"></div></div>`;
+  });
+  $('trucks').innerHTML = t;
+})();
+
+/* ---------- generic declarative animation ---------- */
+const animEls = [...document.querySelectorAll('[data-in]')].map((el) => ({
+  el, a: +el.dataset.in, out: el.dataset.out ? +el.dataset.out : null,
+  dur: el.dataset.dur ? +el.dataset.dur : (el.dataset.anim === 'scene' ? 0.5 : 0.55), anim: el.dataset.anim || 'fade',
+}));
+const typeEls = [...document.querySelectorAll('[data-type]')];
+const liveEls = [...document.querySelectorAll('[data-live]')];
+const onEls = [...document.querySelectorAll('[data-on]')];
+
+function applyAnim(o, t) {
+  const pin = eo(k(t, o.a, o.a + o.dur));
+  const pout = o.out == null ? 1 : 1 - k(t, o.out - 0.35, o.out);
+  const op = Math.min(pin, pout);
+  const s = o.el.style;
+  s.opacity = op;
+  s.visibility = op <= 0.001 ? 'hidden' : 'visible';
+  const q = 1 - pin;
+  switch (o.anim) {
+    case 'up': s.transform = `translateY(${q * 46}px)`; break;
+    case 'pop': s.transform = `scale(${0.86 + 0.14 * pin})`; break;
+    case 'left': s.transform = `translateX(${q * 70}px)`; break;
+    case 'scene': s.transform = `scale(${1.03 - 0.03 * pin})`; break;
+    case 'logo': s.transform = `scale(${0.4 + 0.6 * eo(pin)}) rotate(${q * -25}deg)`; break;
+    default: s.transform = '';
+  }
+}
+
+/* ---------- virtual cursor path (scene 2 click on Run check, scene 3 hover fix) ---------- */
+const CUR = [[8.2, 1500, 700, 0], [8.3, 1500, 700, 1], [9.0, 1700, 990, 1], [9.35, 1700, 990, 1], [9.5, 1700, 990, 0]];
+function cursorAt(t) {
+  if (t < CUR[0][0] || t > CUR[CUR.length - 1][0]) return null;
+  for (let i = 0; i < CUR.length - 1; i++) {
+    const [ta, xa, ya, oa] = CUR[i]; const [tb, xb, yb, ob] = CUR[i + 1];
+    if (t >= ta && t <= tb) { const p = eio(k(t, ta, tb)); return [lerp(xa, xb, p), lerp(ya, yb, p), lerp(oa, ob, k(t, ta, tb))]; }
+  }
+  return null;
+}
+
+/* ---------- step tracker timings (playback) ---------- */
+const STEP_PLAY = [[9.8, 10.35], [10.35, 10.8], [10.8, 11.3], [11.3, 11.4], [11.4, 12.1]];
+
+/* ---------- captions (voiceover) ---------- */
+const CAPS = D.captions;
+
+function render(t) {
+  for (const o of animEls) applyAnim(o, t);
+  for (const el of onEls) el.classList.toggle('on', t >= +el.dataset.on);
+  for (const el of liveEls) el.classList.toggle('live', t >= +el.dataset.live && t < +el.dataset.liveEnd);
+  for (const el of typeEls) {
+    const full = el.dataset.type; const a = +el.dataset.typeIn; const b = +el.dataset.typeEnd;
+    const n = Math.round(full.length * k(t, a, b));
+    el.innerHTML = full.slice(0, n) + (t >= a && t < b + 0.6 ? '<span class="caret"></span>' : '');
+  }
+
+  // scene 1: camera push, lamp, gate, cost counter
+  $('port').style.transform = `scale(${1 + 0.1 * eio(k(t, 0, 6.3))}) translateY(${-14 * k(t, 0, 6.3)}px)`;
+  $('lamp').style.opacity = (Math.floor(t * 2.6) % 2) ? .35 : 1;
+  const days = 1 + Math.floor(5 * eo(k(t, 3.1, 5.8)));
+  const cost = Math.round(7200 * eo(k(t, 3.1, 5.8)) / 10) * 10;
+  $('costN').textContent = '$' + cost.toLocaleString('en-US');
+  $('costD').textContent = 'day ' + days;
+
+  // scene 2a: upload progress + run button
+  const up = [6.7, 7.2, 7.7].filter((x) => t >= x + 0.4).length;
+  $('readyTxt').textContent = up === 3 ? 'All 3 documents ready.' : `${up}/3 documents uploaded.`;
+  $('runBtn').style.opacity = up === 3 ? 1 : .4;
+  $('runBtn').style.transform = t > 9.15 && t < 9.4 ? 'scale(.96)' : '';
+
+  // cursor + ripple
+  const c = cursorAt(t); const vc = $('vcursor');
+  if (c) { vc.style.opacity = c[2]; vc.style.transform = `translate(${c[0]}px, ${c[1]}px)`; } else vc.style.opacity = 0;
+  const rp = k(t, 9.2, 9.6); const r = $('ripple');
+  r.style.left = '1712px'; r.style.top = '1003px';
+  r.style.opacity = rp > 0 && rp < 1 ? 1 - rp : 0; r.style.width = r.style.height = (20 + rp * 90) + 'px';
+
+  // scene 2b: steps
+  let tot = 0;
+  STEP_PLAY.forEach(([a, b], i) => {
+    const el = $('st' + i); const real = D.steps[i].ms / 1000;
+    const st = t >= b ? 'done' : t >= a ? 'run' : '';
+    el.className = 'step ' + st;
+    const shown = st === 'done' ? real : st === 'run' ? real * k(t, a, b) : null;
+    if (shown != null) tot += shown;
+    el.querySelector('.tm').textContent = shown == null ? '' : shown.toFixed(1) + ' s';
+  });
+  $('procTotal').textContent = tot.toFixed(1) + ' s';
+
+  // scene 2c: scan lines
+  [0, 1, 2].forEach((i) => {
+    const a = 12.5 + i * 0.35; const p = k(t, a, a + 1.3);
+    const s = $('scan' + i).style; s.top = (lerp(-120, 390, p)) + 'px'; s.opacity = p > 0 && p < 1 ? 1 : 0;
+  });
+
+  // scene 3: gauge + decision
+  const g = eo(k(t, 18.8, 20.6)) * D.risk.score;
+  $('gNum').textContent = Math.round(g);
+  $('gArc').setAttribute('stroke-dashoffset', 452.4 * (1 - g / 100));
+
+  // scene 4: stat counters
+  $('st80').textContent = Math.round(80 * eo(k(t, 37.0, 38.4)));
+  $('st30').textContent = Math.round(30 * eo(k(t, 37.3, 38.7)));
+
+  // captions
+  const cap = CAPS.find((x) => t >= x[0] && t < x[1]);
+  const capEl = $('caption'); const txt = cap ? cap[2] : '';
+  if (capEl.textContent !== txt) capEl.textContent = txt;
+
+  // hud
+  $('hBar').style.width = (t / DUR * 100) + '%';
+  $('hTc').textContent = `${t.toFixed(1)} / ${DUR.toFixed(1)}`;
+}
+
+/* ---------- playback clock ---------- */
+let t = 0, playing = false, last = 0;
+function loop(now) {
+  if (playing) {
+    t += (now - last) / 1000;
+    if (t >= DUR) { t = DUR; playing = false; document.body.classList.remove('playing'); $('hPlay').textContent = '↻ Replay'; }
+  }
+  last = now;
+  render(t);
+  requestAnimationFrame(loop);
+}
+function play(from) {
+  if (from != null) t = from;
+  if (t >= DUR) t = 0;
+  playing = true; last = performance.now();
+  $('start').style.display = 'none';
+  document.body.classList.add('playing');
+  $('hPlay').textContent = '❚❚ Pause';
+}
+function pause() { playing = false; document.body.classList.remove('playing'); $('hPlay').textContent = '▶ Play'; }
+function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+
+$('goBtn').onclick = () => play(0);
+$('hPlay').onclick = () => (playing ? pause() : play());
+$('hRestart').onclick = () => play(0);
+$('hCap').onclick = () => document.body.classList.toggle('captions');
+$('hFs').onclick = toggleFs;
+
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); $('start').style.display !== 'none' ? play(0) : (playing ? pause() : play()); }
+  else if (e.key === 'r' || e.key === 'R') play(0);
+  else if (e.key === 'c' || e.key === 'C') document.body.classList.toggle('captions');
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+  else if (e.key === 'ArrowRight') { t = Math.min(DUR, t + 1); $('start').style.display = 'none'; }
+  else if (e.key === 'ArrowLeft') { t = Math.max(0, t - 1); $('start').style.display = 'none'; }
+});
+
+// HUD only appears when the real mouse moves (stays out of recordings)
+let hudTimer;
+addEventListener('mousemove', () => {
+  if ($('start').style.display !== 'none') return;
+  $('hud').classList.add('show'); document.body.classList.remove('playing');
+  clearTimeout(hudTimer);
+  hudTimer = setTimeout(() => { $('hud').classList.remove('show'); if (playing) document.body.classList.add('playing'); }, 1800);
+});
+
+// ?t=12.5 jumps to a timestamp (paused) · ?autoplay=1 starts immediately · ?captions=1
+const qs = new URLSearchParams(location.search);
+if (qs.get('captions') === '1') document.body.classList.add('captions');
+if (qs.has('t')) { t = +qs.get('t'); $('start').style.display = 'none'; }
+if (qs.get('autoplay') === '1') play(t);
+requestAnimationFrame((n) => { last = n; loop(n); });
+</script>
+</body>
+</html>
