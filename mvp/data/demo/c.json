@@ -1,0 +1,355 @@
+{
+  "recordedAt": "2026-12-27T12:25:31.745Z",
+  "origin": "live",
+  "model": "gemini-3.5-flash-lite",
+  "output": {
+    "documents": {
+      "invoice": {
+        "documentNumber": {
+          "value": "OK-0163",
+          "confidence": "high",
+          "sourceText": "OK-0163"
+        },
+        "documentDate": {
+          "value": "5 December 2026",
+          "confidence": "high",
+          "sourceText": "5 December 2026"
+        },
+        "sellerName": {
+          "value": "Orion Kitchenware Ltd",
+          "confidence": "high",
+          "sourceText": "Orion Kitchenware Ltd"
+        },
+        "buyerName": {
+          "value": "Araz Trade MMC",
+          "confidence": "high",
+          "sourceText": "Araz Trade MMC"
+        },
+        "countryOfOrigin": {
+          "value": "Turkey",
+          "confidence": "high",
+          "sourceText": "Turkey"
+        },
+        "currency": {
+          "value": "USD",
+          "confidence": "high",
+          "sourceText": "USD"
+        },
+        "incoterm": {
+          "value": "CPT Baku",
+          "confidence": "high",
+          "sourceText": "CPT Baku"
+        },
+        "totalValue": {
+          "value": 5100,
+          "confidence": "high",
+          "sourceText": "USD 5,100.00"
+        },
+        "totalQuantity": {
+          "value": 600,
+          "confidence": "high",
+          "sourceText": "600 pcs"
+        },
+        "totalPackages": {
+          "value": 50,
+          "confidence": "high",
+          "sourceText": "50 cartons"
+        },
+        "netWeightKg": {
+          "value": 840,
+          "confidence": "high",
+          "sourceText": "840 kg"
+        },
+        "grossWeightKg": {
+          "value": 930,
+          "confidence": "high",
+          "sourceText": "930 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Stainless steel cooking pot, 5 litre",
+              "confidence": "high",
+              "sourceText": "Stainless steel cooking pot, 5 litre"
+            },
+            "hsCode": {
+              "value": "7323.93",
+              "confidence": "high",
+              "sourceText": "7323.93"
+            },
+            "quantity": {
+              "value": 600,
+              "confidence": "high",
+              "sourceText": "600"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": 8.5,
+              "confidence": "high",
+              "sourceText": "8.50"
+            },
+            "lineTotal": {
+              "value": 5100,
+              "confidence": "high",
+              "sourceText": "5,100.00"
+            }
+          }
+        ]
+      },
+      "packing": {
+        "documentNumber": {
+          "value": "OK-PL-0163",
+          "confidence": "high",
+          "sourceText": "OK-PL-0163"
+        },
+        "documentDate": {
+          "value": "5 December 2026",
+          "confidence": "high",
+          "sourceText": "5 December 2026"
+        },
+        "sellerName": {
+          "value": "Orion Kitchenware Ltd",
+          "confidence": "high",
+          "sourceText": "Orion Kitchenware Ltd"
+        },
+        "buyerName": {
+          "value": "Araz Trade MMC",
+          "confidence": "high",
+          "sourceText": "Araz Trade MMC"
+        },
+        "countryOfOrigin": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": 600,
+          "confidence": "high",
+          "sourceText": "600 pcs"
+        },
+        "totalPackages": {
+          "value": 50,
+          "confidence": "high",
+          "sourceText": "50 cartons"
+        },
+        "netWeightKg": {
+          "value": 840,
+          "confidence": "high",
+          "sourceText": "840 kg"
+        },
+        "grossWeightKg": {
+          "value": 930,
+          "confidence": "high",
+          "sourceText": "930 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Stainless steel cooking pot, 5 litre",
+              "confidence": "high",
+              "sourceText": "Stainless steel cooking pot, 5 litre"
+            },
+            "hsCode": {
+              "value": "7323.93",
+              "confidence": "high",
+              "sourceText": "7323.93"
+            },
+            "quantity": {
+              "value": 600,
+              "confidence": "high",
+              "sourceText": "600"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      },
+      "certificate": {
+        "documentNumber": {
+          "value": "CO-0163",
+          "confidence": "high",
+          "sourceText": "Certificate no. CO-0163"
+        },
+        "documentDate": {
+          "value": "6 December 2026",
+          "confidence": "high",
+          "sourceText": "Date 6 December 2026"
+        },
+        "sellerName": {
+          "value": "Orion Kitchenware Ltd",
+          "confidence": "high",
+          "sourceText": "Orion Kitchenware Ltd"
+        },
+        "buyerName": {
+          "value": "Araz Trade MMC",
+          "confidence": "high",
+          "sourceText": "Araz Trade MMC"
+        },
+        "countryOfOrigin": {
+          "value": "China",
+          "confidence": "high",
+          "sourceText": "Country of origin China"
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalPackages": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Stainless steel cooking pot, 5 litre",
+              "confidence": "high",
+              "sourceText": "Stainless steel cooking pot, 5 litre"
+            },
+            "hsCode": {
+              "value": "7323.93",
+              "confidence": "high",
+              "sourceText": "7323.93"
+            },
+            "quantity": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unit": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      }
+    },
+    "concerns": [],
+    "message": {
+      "subject": "Discrepancy found in documents before shipment (OK-0163)",
+      "body": "Dear supplier,\n\nWe found a mismatch in the shipment documents.\n\n- The Invoice states the country of origin is Turkey, while the Certificate of origin states it is China.\n\nPlease confirm which value is right and send a corrected document before shipping.\n\nKind regards,",
+      "language": "en"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "agent": "Reader",
+        "startedAt": "2026-12-27T12:25:25.530Z",
+        "status": "done",
+        "durationMs": 3242,
+        "summary": "Read 3 documents, 37 fields"
+      },
+      {
+        "id": 2,
+        "agent": "Matcher",
+        "startedAt": "2026-12-27T12:25:28.773Z",
+        "status": "done",
+        "durationMs": 0,
+        "summary": "Compared 8 fields, found 1 problem, score 40"
+      },
+      {
+        "id": 3,
+        "agent": "Challenger",
+        "startedAt": "2026-12-27T12:25:28.773Z",
+        "status": "done",
+        "durationMs": 1285,
+        "summary": "No extra questions"
+      },
+      {
+        "id": 4,
+        "agent": "Fixer",
+        "startedAt": "2026-12-27T12:25:30.058Z",
+        "status": "done",
+        "durationMs": 743,
+        "summary": "Wrote a draft about 1 problem"
+      }
+    ],
+    "notices": []
+  },
+  "messages": {
+    "en": {
+      "subject": "Discrepancy found in documents before shipment (OK-0163)",
+      "body": "Dear supplier,\n\nWe found a mismatch in the shipment documents.\n\n- The Invoice states the country of origin is Turkey, while the Certificate of origin states it is China.\n\nPlease confirm which value is right and send a corrected document before shipping.\n\nKind regards,",
+      "language": "en"
+    },
+    "tr": {
+      "subject": "Sevkiyat Öncesi Belge Düzeltme Talebi (OK-0163)",
+      "body": "Sayın tedarikçi,\n\nBelgelerinizde bazı farklılıklar tespit ettik.\n\n- Invoice belgesinde menşe ülke Turkey olarak, Certificate of origin belgesinde ise China olarak görünmektedir.\n\nLütfen hangi değerin doğru olduğunu onaylayın ve sevkiyattan önce düzeltilmiş belgeyi gönderin.\n\nSaygılarımla,",
+      "language": "tr"
+    },
+    "zh": {
+      "subject": "关于原产地不一致的问题 (OK-0163)",
+      "body": "尊敬的供应商，您好。\n\n我们发现发运前的单据中存在一些需要确认的问题。\n\n- 发票上显示的产地是 Turkey，而原产地证上显示的产地是 China。\n\n请确认哪个数值是正确的，并在发货前发送一份修改后的单据。\n\n顺致问候，",
+      "language": "zh"
+    }
+  }
+}

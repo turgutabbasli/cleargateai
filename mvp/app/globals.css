@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b1730;
+  --color-panel: #13234a;
+  --color-line: #2a4070;
+  --color-teal: #2dd4bf;
+  --color-amber: #f5b841;
+  --color-ink: #eef2f7;
+  --color-muted: #b4c2d6;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-head: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { font-size: clamp(17px, 0.62vw + 9.5px, 22px); background: var(--color-bg); color-scheme: dark; }
+  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  button, summary, select, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+  h1:focus { outline: none; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-panel p-5 sm:p-7; }
+  .btn-main, .btn-plain { @apply inline-flex min-h-12 items-center justify-center rounded-lg border px-5 py-2.5 text-center font-semibold transition-colors; }
+  .btn-main { @apply border-teal bg-teal text-bg hover:border-ink hover:bg-ink disabled:border-line disabled:bg-line disabled:text-muted; }
+  .btn-plain { @apply border-line bg-bg text-ink hover:border-teal disabled:text-muted; }
+  select.field { @apply pr-8; }
+  .field { @apply min-h-12 w-full rounded-lg border border-line bg-bg px-4 py-2.5 text-ink placeholder:text-muted; }
+}

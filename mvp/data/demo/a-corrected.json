@@ -1,0 +1,334 @@
+{
+  "recordedAt": "2026-12-27T12:25:20.786Z",
+  "origin": "live",
+  "model": "gemini-3.5-flash-lite",
+  "output": {
+    "documents": {
+      "invoice": {
+        "documentNumber": {
+          "value": "INV-0142",
+          "confidence": "high",
+          "sourceText": "INV-0142"
+        },
+        "documentDate": {
+          "value": "2 December 2026",
+          "confidence": "high",
+          "sourceText": "2 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": "China",
+          "confidence": "high",
+          "sourceText": "China"
+        },
+        "currency": {
+          "value": "AZN",
+          "confidence": "high",
+          "sourceText": "AZN"
+        },
+        "incoterm": {
+          "value": "CIP Baku",
+          "confidence": "high",
+          "sourceText": "CIP Baku"
+        },
+        "totalValue": {
+          "value": 20000,
+          "confidence": "high",
+          "sourceText": "AZN 20,000.00"
+        },
+        "totalQuantity": {
+          "value": 500,
+          "confidence": "high",
+          "sourceText": "500 pcs"
+        },
+        "totalPackages": {
+          "value": 20,
+          "confidence": "high",
+          "sourceText": "20 cartons"
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": 1200,
+          "confidence": "high",
+          "sourceText": "1,200 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": "9405",
+              "confidence": "high",
+              "sourceText": "9405"
+            },
+            "quantity": {
+              "value": 500,
+              "confidence": "high",
+              "sourceText": "500"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": 40,
+              "confidence": "high",
+              "sourceText": "40.00"
+            },
+            "lineTotal": {
+              "value": 20000,
+              "confidence": "high",
+              "sourceText": "20,000.00"
+            }
+          }
+        ]
+      },
+      "certificate": {
+        "documentNumber": {
+          "value": "CO-0142",
+          "confidence": "high",
+          "sourceText": "CO-0142"
+        },
+        "documentDate": {
+          "value": "4 December 2026",
+          "confidence": "high",
+          "sourceText": "4 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": "China",
+          "confidence": "high",
+          "sourceText": "China"
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalPackages": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": "9405",
+              "confidence": "high",
+              "sourceText": "9405"
+            },
+            "quantity": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unit": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      },
+      "packing": {
+        "documentNumber": {
+          "value": "PL-0142",
+          "confidence": "high",
+          "sourceText": "PL-0142"
+        },
+        "documentDate": {
+          "value": "8 December 2026",
+          "confidence": "high",
+          "sourceText": "8 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": 500,
+          "confidence": "high",
+          "sourceText": "500 pcs"
+        },
+        "totalPackages": {
+          "value": 20,
+          "confidence": "high",
+          "sourceText": "20 cartons"
+        },
+        "netWeightKg": {
+          "value": 1130,
+          "confidence": "medium",
+          "sourceText": "1,130 kg"
+        },
+        "grossWeightKg": {
+          "value": 1200,
+          "confidence": "medium",
+          "sourceText": "1,200 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": "9405",
+              "confidence": "high",
+              "sourceText": "9405"
+            },
+            "quantity": {
+              "value": 500,
+              "confidence": "high",
+              "sourceText": "500"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      }
+    },
+    "concerns": [
+      {
+        "title": "Vague item description",
+        "reason": "The description LED lamp is very broad. You should consult a specialist to ensure the HS code is appropriate for this specific type of lamp.",
+        "field": "invoice.lineItems[0].description",
+        "severity": "medium"
+      }
+    ],
+    "message": null,
+    "steps": [
+      {
+        "id": 1,
+        "agent": "Reader",
+        "startedAt": "2026-12-27T12:25:16.095Z",
+        "status": "done",
+        "durationMs": 1881,
+        "summary": "Read 1 document, 12 fields. Kept 2 already read"
+      },
+      {
+        "id": 2,
+        "agent": "Matcher",
+        "startedAt": "2026-12-27T12:25:17.976Z",
+        "status": "done",
+        "durationMs": 0,
+        "summary": "Compared 7 fields, found no problems"
+      },
+      {
+        "id": 3,
+        "agent": "Challenger",
+        "startedAt": "2026-12-27T12:25:17.977Z",
+        "status": "done",
+        "durationMs": 2808,
+        "summary": "Raised 1 question"
+      }
+    ],
+    "notices": []
+  },
+  "messages": null
+}

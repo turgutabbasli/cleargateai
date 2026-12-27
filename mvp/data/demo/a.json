@@ -1,0 +1,362 @@
+{
+  "recordedAt": "2026-12-27T12:25:16.093Z",
+  "origin": "live",
+  "model": "gemini-3.5-flash-lite",
+  "output": {
+    "documents": {
+      "invoice": {
+        "documentNumber": {
+          "value": "INV-0142",
+          "confidence": "high",
+          "sourceText": "INV-0142"
+        },
+        "documentDate": {
+          "value": "2 December 2026",
+          "confidence": "high",
+          "sourceText": "2 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": "China",
+          "confidence": "high",
+          "sourceText": "China"
+        },
+        "currency": {
+          "value": "AZN",
+          "confidence": "high",
+          "sourceText": "AZN"
+        },
+        "incoterm": {
+          "value": "CIP Baku",
+          "confidence": "high",
+          "sourceText": "CIP Baku"
+        },
+        "totalValue": {
+          "value": 20000,
+          "confidence": "high",
+          "sourceText": "AZN 20,000.00"
+        },
+        "totalQuantity": {
+          "value": 500,
+          "confidence": "high",
+          "sourceText": "500 pcs"
+        },
+        "totalPackages": {
+          "value": 20,
+          "confidence": "high",
+          "sourceText": "20 cartons"
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": 1200,
+          "confidence": "high",
+          "sourceText": "1,200 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": "9405",
+              "confidence": "high",
+              "sourceText": "9405"
+            },
+            "quantity": {
+              "value": 500,
+              "confidence": "high",
+              "sourceText": "500"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": 40,
+              "confidence": "high",
+              "sourceText": "40.00"
+            },
+            "lineTotal": {
+              "value": 20000,
+              "confidence": "high",
+              "sourceText": "20,000.00"
+            }
+          }
+        ]
+      },
+      "packing": {
+        "documentNumber": {
+          "value": "PL-0142",
+          "confidence": "high",
+          "sourceText": "PL-0142"
+        },
+        "documentDate": {
+          "value": "3 December 2026",
+          "confidence": "high",
+          "sourceText": "3 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": 480,
+          "confidence": "high",
+          "sourceText": "480 pcs"
+        },
+        "totalPackages": {
+          "value": 20,
+          "confidence": "high",
+          "sourceText": "20 cartons"
+        },
+        "netWeightKg": {
+          "value": 960,
+          "confidence": "high",
+          "sourceText": "960 kg"
+        },
+        "grossWeightKg": {
+          "value": 1020,
+          "confidence": "medium",
+          "sourceText": "1,020 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "quantity": {
+              "value": 480,
+              "confidence": "high",
+              "sourceText": "480"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      },
+      "certificate": {
+        "documentNumber": {
+          "value": "CO-0142",
+          "confidence": "high",
+          "sourceText": "CO-0142"
+        },
+        "documentDate": {
+          "value": "4 December 2026",
+          "confidence": "high",
+          "sourceText": "4 December 2026"
+        },
+        "sellerName": {
+          "value": "Brightvale Lighting Co., Ltd.",
+          "confidence": "high",
+          "sourceText": "Brightvale Lighting Co., Ltd."
+        },
+        "buyerName": {
+          "value": "Xezer Import MMC",
+          "confidence": "high",
+          "sourceText": "Xezer Import MMC"
+        },
+        "countryOfOrigin": {
+          "value": "China",
+          "confidence": "high",
+          "sourceText": "China"
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalPackages": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "LED lamp",
+              "confidence": "high",
+              "sourceText": "LED lamp"
+            },
+            "hsCode": {
+              "value": "9405",
+              "confidence": "high",
+              "sourceText": "9405"
+            },
+            "quantity": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unit": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      }
+    },
+    "concerns": [
+      {
+        "title": "Vague goods description",
+        "reason": "The description 'LED lamp' is very general. You may want to check with a specialist to ensure the HS code is appropriate for this item.",
+        "field": "invoice.lineItems[0].description",
+        "severity": "low"
+      }
+    ],
+    "message": {
+      "subject": "Discrepancies found in shipment documents before shipping (INV-0142)",
+      "body": "Dear supplier,\n\nPlease review the following discrepancies found in our documents.\n\n- The total quantity is stated as 500 pcs on the Invoice and as 480 pcs on the Packing list.\n- The gross weight is stated as 1,200 kg on the Invoice and as 1,020 kg on the Packing list.\n- The HS code is missing on the Packing list.\n\nPlease confirm which value is right, add the missing value, and send a corrected document before shipping.\n\nKind regards,",
+      "language": "en"
+    },
+    "steps": [
+      {
+        "id": 1,
+        "agent": "Reader",
+        "startedAt": "2026-12-27T12:25:10.372Z",
+        "status": "done",
+        "durationMs": 2744,
+        "summary": "Read 3 documents, 35 fields"
+      },
+      {
+        "id": 2,
+        "agent": "Matcher",
+        "startedAt": "2026-12-27T12:25:13.129Z",
+        "status": "done",
+        "durationMs": 1,
+        "summary": "Compared 7 fields, found 3 problems, score 85"
+      },
+      {
+        "id": 3,
+        "agent": "Challenger",
+        "startedAt": "2026-12-27T12:25:13.130Z",
+        "status": "done",
+        "durationMs": 1096,
+        "summary": "Raised 1 question"
+      },
+      {
+        "id": 4,
+        "agent": "Fixer",
+        "startedAt": "2026-12-27T12:25:14.226Z",
+        "status": "done",
+        "durationMs": 808,
+        "summary": "Wrote a draft about 3 problems"
+      }
+    ],
+    "notices": []
+  },
+  "messages": {
+    "en": {
+      "subject": "Discrepancies found in shipment documents before shipping (INV-0142)",
+      "body": "Dear supplier,\n\nPlease review the following discrepancies found in our documents.\n\n- The total quantity is stated as 500 pcs on the Invoice and as 480 pcs on the Packing list.\n- The gross weight is stated as 1,200 kg on the Invoice and as 1,020 kg on the Packing list.\n- The HS code is missing on the Packing list.\n\nPlease confirm which value is right, add the missing value, and send a corrected document before shipping.\n\nKind regards,",
+      "language": "en"
+    },
+    "tr": {
+      "subject": "Sevkiyat Belgelerindeki Uyumsuzluklar Hakkında (INV-0142)",
+      "body": "Sayın Tedarikçi,\n\nSevkiyat belgelerinizi inceledik ve bazı farklılıklar tespit ettik.\n\n- Faturada 500 pcs ve çeki listesinde 480 pcs olarak toplam miktar farklı görünmektedir.\n- Faturada 1,200 kg ve çeki listesinde 1,020 kg olarak brüt ağırlık farklı görünmektedir.\n- Çeki listesinde HS code bilgisi eksiktir.\n\nLütfen hangi değerin doğru olduğunu onaylayın veya eksik bilgiyi ekleyin, ardından sevkiyat öncesinde düzeltilmiş belgeyi gönderin.\n\nSaygılarımla,",
+      "language": "tr"
+    },
+    "zh": {
+      "subject": "关于货运文件不一致的通知 (INV-0142)",
+      "body": "尊敬的供应商，\n\n我们发现您的文件中有几个地方需要确认。\n\n- 发票上的总数量是 500 pcs，而装箱单上的总数量是 480 pcs。\n- 发票上的毛重是 1,200 kg，而装箱单上的毛重是 1,020 kg。\n- 装箱单上缺少 HS 编码。\n\n请确认哪个数值是正确的，并在发货前发送更正后的文件。\n\n此致，",
+      "language": "zh"
+    }
+  }
+}

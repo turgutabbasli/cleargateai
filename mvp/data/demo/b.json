@@ -1,0 +1,423 @@
+{
+  "recordedAt": "2026-12-27T12:25:25.528Z",
+  "origin": "live",
+  "model": "gemini-3.5-flash-lite",
+  "output": {
+    "documents": {
+      "invoice": {
+        "documentNumber": {
+          "value": "DT-0157",
+          "confidence": "high",
+          "sourceText": "DT-0157"
+        },
+        "documentDate": {
+          "value": "30.11.2026",
+          "confidence": "high",
+          "sourceText": "30.11.2026"
+        },
+        "sellerName": {
+          "value": "Denizkoy Tekstil A.S.",
+          "confidence": "high",
+          "sourceText": "Denizkoy Tekstil A.S."
+        },
+        "buyerName": {
+          "value": "Goycha Home LLC",
+          "confidence": "high",
+          "sourceText": "Goycha Home LLC"
+        },
+        "countryOfOrigin": {
+          "value": "Turkey",
+          "confidence": "high",
+          "sourceText": "Turkey"
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": "high",
+          "sourceText": "EUR"
+        },
+        "incoterm": {
+          "value": "FCA Denizli",
+          "confidence": "high",
+          "sourceText": "FCA Denizli"
+        },
+        "totalValue": {
+          "value": 8350,
+          "confidence": "high",
+          "sourceText": "EUR 8.350,00"
+        },
+        "totalQuantity": {
+          "value": 1550,
+          "confidence": "high",
+          "sourceText": "1.550 pcs"
+        },
+        "totalPackages": {
+          "value": 62,
+          "confidence": "high",
+          "sourceText": "62 cartons"
+        },
+        "netWeightKg": {
+          "value": 1420.5,
+          "confidence": "high",
+          "sourceText": "1.420,50 kg"
+        },
+        "grossWeightKg": {
+          "value": 1512,
+          "confidence": "high",
+          "sourceText": "1.512,00 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Cotton bath towel, 70 x 140 cm",
+              "confidence": "high",
+              "sourceText": "Cotton bath towel, 70 x 140 cm"
+            },
+            "hsCode": {
+              "value": "6302.60",
+              "confidence": "high",
+              "sourceText": "6302.60"
+            },
+            "quantity": {
+              "value": 1250,
+              "confidence": "high",
+              "sourceText": "1.250"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": 3.2,
+              "confidence": "high",
+              "sourceText": "3,20"
+            },
+            "lineTotal": {
+              "value": 4000,
+              "confidence": "high",
+              "sourceText": "4.000,00"
+            }
+          },
+          {
+            "description": {
+              "value": "Cotton bathrobe, adult, terry",
+              "confidence": "high",
+              "sourceText": "Cotton bathrobe, adult, terry"
+            },
+            "hsCode": {
+              "value": "6208.91",
+              "confidence": "high",
+              "sourceText": "6208.91"
+            },
+            "quantity": {
+              "value": 300,
+              "confidence": "high",
+              "sourceText": "300"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": 14.5,
+              "confidence": "high",
+              "sourceText": "14,50"
+            },
+            "lineTotal": {
+              "value": 4350,
+              "confidence": "high",
+              "sourceText": "4.350,00"
+            }
+          }
+        ]
+      },
+      "packing": {
+        "documentNumber": {
+          "value": "DT-PL-0157",
+          "confidence": "high",
+          "sourceText": "DT-PL-0157"
+        },
+        "documentDate": {
+          "value": "30.11.2026",
+          "confidence": "high",
+          "sourceText": "30.11.2026"
+        },
+        "sellerName": {
+          "value": "Denizkoy Tekstil A.S.",
+          "confidence": "high",
+          "sourceText": "Denizkoy Tekstil A.S."
+        },
+        "buyerName": {
+          "value": "Goycha Home LLC",
+          "confidence": "high",
+          "sourceText": "Goycha Home LLC"
+        },
+        "countryOfOrigin": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": 1550,
+          "confidence": "high",
+          "sourceText": "1.550 pcs"
+        },
+        "totalPackages": {
+          "value": 62,
+          "confidence": "high",
+          "sourceText": "62 cartons"
+        },
+        "netWeightKg": {
+          "value": 1420.5,
+          "confidence": "high",
+          "sourceText": "1.420,50 kg"
+        },
+        "grossWeightKg": {
+          "value": 1512,
+          "confidence": "high",
+          "sourceText": "1.512,00 kg"
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Cotton bath towel, 70 x 140 cm",
+              "confidence": "high",
+              "sourceText": "Cotton bath towel, 70 x 140 cm"
+            },
+            "hsCode": {
+              "value": "6302.60",
+              "confidence": "high",
+              "sourceText": "6302.60"
+            },
+            "quantity": {
+              "value": 1250,
+              "confidence": "high",
+              "sourceText": "1.250"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          },
+          {
+            "description": {
+              "value": "Cotton bathrobe, adult, terry",
+              "confidence": "high",
+              "sourceText": "Cotton bathrobe, adult, terry"
+            },
+            "hsCode": {
+              "value": "6208.91",
+              "confidence": "high",
+              "sourceText": "6208.91"
+            },
+            "quantity": {
+              "value": 300,
+              "confidence": "high",
+              "sourceText": "300"
+            },
+            "unit": {
+              "value": "pcs",
+              "confidence": "high",
+              "sourceText": "pcs"
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      },
+      "certificate": {
+        "documentNumber": {
+          "value": "CO-0157",
+          "confidence": "high",
+          "sourceText": "CO-0157"
+        },
+        "documentDate": {
+          "value": "01.12.2026",
+          "confidence": "high",
+          "sourceText": "01.12.2026"
+        },
+        "sellerName": {
+          "value": "Denizkoy Tekstil A.S.",
+          "confidence": "high",
+          "sourceText": "Denizkoy Tekstil A.S."
+        },
+        "buyerName": {
+          "value": "Goycha Home LLC",
+          "confidence": "high",
+          "sourceText": "Goycha Home LLC"
+        },
+        "countryOfOrigin": {
+          "value": "Turkey",
+          "confidence": "high",
+          "sourceText": "Turkey"
+        },
+        "currency": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "incoterm": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalValue": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalQuantity": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "totalPackages": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "netWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "grossWeightKg": {
+          "value": null,
+          "confidence": "high",
+          "sourceText": null
+        },
+        "lineItems": [
+          {
+            "description": {
+              "value": "Cotton bath towel, 70 x 140 cm",
+              "confidence": "high",
+              "sourceText": "Cotton bath towel, 70 x 140 cm"
+            },
+            "hsCode": {
+              "value": "6302.60",
+              "confidence": "high",
+              "sourceText": "6302.60"
+            },
+            "quantity": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unit": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          },
+          {
+            "description": {
+              "value": "Cotton bathrobe, adult, terry",
+              "confidence": "high",
+              "sourceText": "Cotton bathrobe, adult, terry"
+            },
+            "hsCode": {
+              "value": "6208.91",
+              "confidence": "high",
+              "sourceText": "6208.91"
+            },
+            "quantity": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unit": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "unitPrice": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            },
+            "lineTotal": {
+              "value": null,
+              "confidence": "high",
+              "sourceText": null
+            }
+          }
+        ]
+      }
+    },
+    "concerns": [],
+    "message": null,
+    "steps": [
+      {
+        "id": 1,
+        "agent": "Reader",
+        "startedAt": "2026-12-27T12:25:20.788Z",
+        "status": "done",
+        "durationMs": 3645,
+        "summary": "Read 3 documents, 49 fields"
+      },
+      {
+        "id": 2,
+        "agent": "Matcher",
+        "startedAt": "2026-12-27T12:25:24.434Z",
+        "status": "done",
+        "durationMs": 0,
+        "summary": "Compared 8 fields, found no problems"
+      },
+      {
+        "id": 3,
+        "agent": "Challenger",
+        "startedAt": "2026-12-27T12:25:24.435Z",
+        "status": "done",
+        "durationMs": 1092,
+        "summary": "No extra questions"
+      }
+    ],
+    "notices": []
+  },
+  "messages": null
+}
